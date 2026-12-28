@@ -150,7 +150,7 @@ function flowSvg(){return `<svg class="flow" viewBox="0 0 600 150" role="img" ar
  <rect x="215" y="16" width="170" height="80" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="300" y="50">② 답한 분이 직접</text><text x="300" y="76">카톡으로 보내기</text>
  <rect x="422" y="16" width="170" height="80" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="507" y="50">③ 맞춰 줄 사람</text><text x="507" y="76">컴퓨터에서 맞춤</text>
  <path d="M180 56h30M387 56h30" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/>
- <text x="300" y="132" font-size="16">서버·회사·외부 AI로 저절로 가는 길은 없습니다</text></g></svg>`}
+ <text x="300" y="132" font-size="16">누르지 않으면 아무 데도 가지 않습니다</text></g></svg>`}
 /* 8단계 그림: 고른 단계를 굵게 */
 function stageSvg(on){const w=600,g=w/8;return `<svg class="flow" viewBox="0 0 ${w} 96" role="img" aria-label="생애주기 8단계 중 ${on?esc(stLabel(ST.find(s=>s.id===on))):"단계 고르기"}">
  <g text-anchor="middle" fill="currentColor">${ST.map((s,i)=>`<g${s.id===on?' font-weight="700"':""}><circle cx="${g*i+g/2}" cy="30" r="${s.id===on?24:18}" fill="${s.id===on?"currentColor":"none"}" stroke="currentColor" stroke-width="2"/><text x="${g*i+g/2}" y="37" font-size="${s.id===on?20:17}" fill="${s.id===on?"var(--bg)":"currentColor"}">${s.no}</text><text x="${g*i+g/2}" y="80" font-size="13">${esc(s.short)}</text></g>`).join("")}
@@ -201,7 +201,7 @@ function consent(){
  ${S.length?`<span class="tag s">민감</span>건강: ${esc(S.join(", "))}의 건강 문항 (약 이름·병 이름은 묻지 않음)`:""}</dd>
  <dt>3. 얼마나 두나요 (보유 기간과 파기)</dt><dd>${RET}</dd>
  <dt>4. 동의하지 않으셔도 됩니다 (거부권)</dt><dd>필수에 동의하지 않으시면 이 질문지는 쓸 수 없고, 도우미는 기본 설정으로만 만들어집니다. 선택·민감에 동의하지 않으셔도 아무 불이익이 없고, 그 부분만 맞춤이 안 됩니다.</dd>
- <dt>5. 이 질문지는 아무 데도 보내지 않습니다</dt><dd>이 페이지는 답을 서버·회사·기관·외부 AI 어디에도 보내지 않고, 이 휴대폰 안에만 저장합니다.</dd>
+ <dt>5. 이 질문지는 아무 데도 보내지 않습니다</dt><dd>답은 이 휴대폰 안에만 저장됩니다. 마지막 화면에서 [가족에게 바로 보내기]를 누르실 때만, 그 글이 질문지를 보낸 가족의 컴퓨터로 갑니다(가는 길에 인터넷 연결 회사를 거칩니다). 회사·기관·외부 AI로는 보내지 않습니다.</dd>
  <dt>6. 보낼지는 직접 정하십니다 (받는 사람 한 명)</dt><dd>마지막 화면에서 만든 글을 <b>${esc(TO)}</b>에게 카카오톡으로 직접 보내실 수 있어요. 보내지 않으셔도 됩니다. 받는 사람은 그 글을 도우미 맞추기에만 쓰고 다른 사람에게 주지 않습니다. 카카오톡으로 보내면 글이 카카오 서비스를 거치므로, 보낸 뒤에는 대화방에서 지워 주세요.</dd>
  </dl></div>
  <div class="card"><div class="q">동의해 주세요 (따로따로 고르실 수 있어요)</div>
@@ -349,13 +349,15 @@ function result(){
  <p class="hint">답에 맞춰 '한번 살펴볼 만한' 공식 안내를 골랐어요. 받을 수 있는지는 여기서 정하지 않습니다. 공식 누리집이나 주민센터에서 확인하세요.</p>
  ${bs.length?bs.map(b=>`<div class="ben"><b>${esc(b.name)}</b><span class="hint">${esc(b.who)}</span>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.urlLabel||b.url)}</a>`:""}${b.ask?`<span class="hint">문의: ${esc(b.ask)}</span>`:""}</div>`).join(""):`<p class="hint">지금 답으로는 고른 것이 없어요.</p>`}</div>
  <div class="card"><h3>보내기 (직접 고르세요)</h3><p class="hint">받는 사람: ${esc(TO)}. 보관: ${esc(RET)}</p><ol class="steps"><li>아래 <b>[글 복사하기]</b>를 누르세요.</li><li>카카오톡에서 그 사람 대화방의 입력칸을 길게 누르고 <b>붙여넣기</b>를 누르세요.</li><li><b>보내기</b>를 누르면 끝입니다.</li></ol>
+ <button class="big" id="send">가족에게 바로 보내기</button><div class="hint" id="smsg" aria-live="polite"></div><p class="hint">바로 보내기를 누르면 이 글이 질문지를 보낸 가족의 컴퓨터로 갑니다. 안 되면 아래 [글 복사하기]로 카톡에 붙여 주세요.</p>
  <button class="big" id="cp">글 복사하기</button><div class="hint" id="msg" aria-live="polite"></div>
  <textarea id="out" readonly>${esc(t)}</textarea>
- <div class="hint">복사가 안 되면 위 글을 길게 눌러 '모두 선택' → '복사' 하세요. 이 글은 직접 보내실 때만 전해지고, 저절로 보내지지 않습니다.</div></div>
+ <div class="hint">복사가 안 되면 위 글을 길게 눌러 '모두 선택' → '복사' 하세요. 이 글은 직접 누르실 때만 전해지고, 저절로 보내지지 않습니다.</div></div>
  <button class="small" id="edit">답 고치기</button>
  <button class="small" id="other">다른 사람 질문지 쓰기</button>`;
  const out=document.getElementById("out");
  document.getElementById("cp").onclick=async()=>{try{await navigator.clipboard.writeText(t);document.getElementById("msg").textContent="복사됐습니다. 카카오톡에 붙여넣으세요."}catch(e){out.focus();out.select();document.getElementById("msg").textContent="글을 길게 눌러 복사해 주세요."}};
+ document.getElementById("send").onclick=async()=>{const m=document.getElementById("smsg");m.textContent="보내는 중…";try{const c=await (await fetch("config.json?"+Date.now())).json();const r=await fetch(c.answer_url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:"question",text:t})});if(!r.ok)throw 0;m.textContent="보냈습니다. 고맙습니다!"}catch(e){m.textContent="지금은 바로 보내기가 안 됩니다. 아래 [글 복사하기]로 카톡에 보내 주세요."}};
  document.getElementById("edit").onclick=menu;
  document.getElementById("other").onclick=start;
  scrollTo(0,0);
