@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3분 내 자리 찾기</title>
+<style>
+:root{--bg:#fffaf4;--ink:#2a1f17;--soft:#76624f;--card:#fff;--line:#ecdccb;--acc:#d9572b;--acc2:#2f6f5e;--band:#fbe3d3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:32px;line-height:1.25;margin:0 0 6px}
+h2{font-size:24px;margin:28px 0 10px}
+.lead{margin:0 0 6px}
+.note{color:var(--soft);font-size:16px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.q b.n{color:var(--acc)}
+select{width:100%;font:700 26px/1.3 inherit;font-family:inherit;padding:12px;border:3px solid var(--acc);border-radius:14px;background:#fff;color:var(--ink);margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.opts button{font:inherit;font-size:19px;min-height:60px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;padding:8px}
+.opts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.go{font:700 22px/1 inherit;font-family:inherit;width:100%;min-height:64px;border:0;border-radius:16px;background:var(--acc2);color:#fff;cursor:pointer;margin-top:10px}
+#res{display:none}
+.me{background:var(--acc2);color:#fff;border-radius:18px;padding:18px;margin-top:20px}
+.me b{font-size:26px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.item h3{margin:0 0 4px;font-size:21px}
+.item a{color:var(--acc2);font-weight:700;word-break:break-all}
+.why{color:var(--soft);font-size:16px}
+#msg{text-align:center;font-weight:700;color:var(--acc2);min-height:1.6em}
+#copyArea{display:none;width:100%;min-height:160px;font:16px/1.5 inherit;font-family:inherit;margin-top:8px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>3분 내 자리 찾기</h1>
+<p class="lead">세 가지만 누르면, 지금 나에게 맞는 <b>나라 지원</b>과 <b>물어볼 곳</b>을 알려 드려요.</p>
+<p class="note">이름·전화번호는 묻지 않아요. 누른 답은 어디에도 저장되지 않아요.</p>
+
+<div class="q"><b class="n">①</b> 태어난 해를 골라 주세요
+<select id="yr" aria-label="태어난 해"></select></div>
+
+<div class="q"><b class="n">②</b> 지금 하시는 일은?
+<div class="opts" id="work"></div></div>
+
+<div class="q"><b class="n">③</b> 요즘 마음 쓰이는 것 (여러 개 눌러도 돼요)
+<div class="opts" id="need"></div></div>
+
+<button class="go" id="go">내 자리 보기</button>
+
+<section id="res" aria-live="polite">
+<div class="me" id="me"></div>
+<h2>지금 알아볼 것</h2>
+<div id="list"></div>
+<p class="note">여기 나온 것은 '받을 수 있다'는 판정이 아니에요. 조건은 적힌 곳에 물어보세요. (공식 누리집 정보, 2026년 12월 기준)</p>
+<button class="go" id="copy">가족에게 보내기 (복사)</button>
+<div id="msg"></div>
+<textarea id="copyArea" readonly aria-label="복사할 글"></textarea>
+<p class="note">더 자세히 하고 싶으면 <a href="question.html">자세한 질문지</a> · 이 서비스가 궁금하면 <a href="about.html">소개</a></p>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const NOW=new Date().getFullYear();
+$("yr").innerHTML='<option value="">눌러서 고르기</option>'+Array.from({length:100},(_,i)=>NOW-5-i).map(y=>`<option value="${y}">${y}년</option>`).join('');
+const WORK=["일하고 있어요","쉬는 중이에요","학생이에요"];
+const NEED=["돈·생활비","건강","일자리","돌봄(아이·부모님)","집","배움·휴대폰"];
+let work=null;const need=new Set();
+$("work").innerHTML=WORK.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${t}</button>`).join('');
+$("need").innerHTML=NEED.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${t}</button>`).join('');
+$("work").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;work=+b.dataset.i;$("work").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("need").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;need.has(i)?need.delete(i):need.add(i);b.setAttribute("aria-pressed",need.has(i))});
+const ST=[[0,18,"① 아동·청소년"],[19,24,"② 대학생·청년"],[25,34,"③ 청년 구직·첫 직장"],[35,49,"④ 아이 키우는 때"],[50,59,"⑤ 중년"],[60,64,"⑥ 은퇴 준비"],[65,79,"⑦ 활동기 어르신"],[80,200,"⑧ 후기 어르신"]];
+const B={
+ finder:["내 혜택 한 번에 찾기 (정부24 혜택알리미)","https://plus.gov.kr/portal/benefitV2","☎1588-2188","모든 부처·지자체 지원을 내 상황에 맞춰 알려 주는 나라 서비스"],
+ pension:["기초연금","https://nps.or.kr/pbcpgdnc/mainbiz/getOHAG0059M0.do","주민센터 · ☎1355","만 65세 이상, 소득 기준 있음"],
+ pensionSoon:["기초연금 — 65세가 되면","https://nps.or.kr/pbcpgdnc/mainbiz/getOHAG0059M0.do","☎1355","65세 생일이 가까우면 미리 알아보기"],
+ fare:["경로우대 (교통·공공시설)","https://www.law.go.kr/법령/노인복지법/제26조","주민센터","65세 이상, 시설·지역마다 다름"],
+ care:["노인맞춤돌봄서비스","https://www.mohw.go.kr/menu.es?mid=a10712010400","행정복지센터 · ☎129","65세 이상, 돌봄이 필요한 분"],
+ seniorJob:["노인일자리 및 사회활동","https://www.seniorro.or.kr","주민센터","60세 이상(종류마다 다름)"],
+ dementia:["치매 조기검진 (치매안심센터)","https://www.mohw.go.kr/menu.es?mid=a10712010100","☎1899-9988","진단받지 않은 주민 누구나"],
+ eye:["노인 안검진·개안수술비","https://www.mohw.go.kr/menu.es?mid=a10712010300","보건소","60세 이상"],
+ ltc:["장기요양 등급 신청","https://www.nhis.or.kr/static/html/wbda/c/wbdac02.html","☎1577-1000","65세 이상 또는 노인성 질병, 가족이 대신 신청 가능"],
+ checkup:["국가건강검진","https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do","☎1577-1000","건강보험 가입자 2년마다"],
+ retire:["노후준비서비스 (내연금)","https://www.mohw.go.kr/menu.es?mid=a10711010100","☎1355","누구나 노후 준비 상담"],
+ midJob:["중장년내일센터","https://www.work24.go.kr/wk/u/a/1000/seniorCenterInfo.do","☎1350","40세 이상 재취업·전직 무료 지원"],
+ jobSupport:["국민취업지원제도","https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do?intro=8","고용센터 · ☎1350","15~69세 구직자"],
+ card:["국민내일배움카드","https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=216","☎1350","직업훈련비 지원(일부 제외)"],
+ rent:["청년월세 지원","https://www.myhome.go.kr/hws/portal/dgn/selectSelfDiagnosisYouthHousView.do","☎1599-0001","19~34세 따로 사는 무주택 청년"],
+ scholar:["국가장학금","https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_12_01_01_01p","☎1599-2000","대학생, 소득·성적 기준"],
+ loan:["학자금대출","https://www.kosaf.go.kr/ko/tuition.do?pg=tuition02","☎1599-2000","대학생·대학원생"],
+ youth1388:["청소년상담 1388","https://www.mogef.go.kr/cc/ccy/cc_ccy_f001.do","☎1388","9~24세와 보호자 누구나"],
+ childCare:["아이돌봄서비스","https://www.mogef.go.kr/sp/fam/sp_fam_f001.do","☎1577-2514","만 12세 이하 아이가 있다면"],
+ childAllow:["아동수당","https://www.mohw.go.kr/menu.es?mid=a10711030100","주민센터 · ☎129","만 9세 미만 아이가 있다면"],
+ parentPay:["부모급여","https://www.mohw.go.kr/menu.es?mid=a10711030600","주민센터 · ☎129","2세 미만 아이가 있다면"],
+ famLeave:["가족돌봄휴가·휴직","https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20240500630","☎1350","일하면서 가족을 돌봐야 할 때"],
+ digital:["AI디지털배움터 (디지털 교육)","https://www.korea.kr/news/policyNewsView.do?newsId=148964030","주민센터·도서관","휴대폰·컴퓨터 배우기"],
+ culture:["문화누리카드","https://www.mnuri.kr","☎1544-3412","6세 이상 기초생활수급자·차상위"]
+};
+function pick(age,w,n){
+ const L=[],add=k=>{if(!L.includes(k))L.push(k)},h=i=>n.has(i);
+ if(age>=65){add("pension");add("fare")}
+ if(age>=63&&age<65)add("pensionSoon");
+ if(age>=65&&(h(3)||h(0)))add("care");
+ if(age>=60&&(w===1||h(2)||h(0)))add("seniorJob");
+ if(age>=60&&h(1)){add("dementia");add("eye")}
+ if(age>=80||(age>=65&&h(3)))add("ltc");
+ if(age>=20&&h(1))add("checkup");
+ if(age>=40&&age<65&&h(0))add("retire");
+ if(age>=40&&age<65&&h(2))add("midJob");
+ if(age>=15&&age<70&&w===1&&h(2))add("jobSupport");
+ if(age>=15&&age<75&&(h(2)||(h(5)&&age<60)))add("card");
+ if(age>=19&&age<35&&h(4))add("rent");
+ if(w===2&&age>=18&&age<40){add("scholar");add("loan")}
+ if(age>=9&&age<25)add("youth1388");
+ if(age>=20&&age<50&&h(3)){add("childAllow");add("parentPay");add("childCare")}
+ if(age>=35&&age<65&&w===0&&h(3))add("famLeave");
+ if(age>=50&&h(5))add("digital");
+ if(h(0))add("culture");
+ add("finder");
+ return L;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let last="";
+$("go").addEventListener("click",()=>{
+ const y=+$("yr").value;
+ if(!y){$("yr").focus();$("yr").style.borderColor="#b00020";return}
+ const age=NOW-y,st=ST.find(s=>age>=s[0]&&age<=s[1])[2];
+ const L=pick(age,work,need);
+ $("me").innerHTML=`지금 내 자리<br><b>${esc(st)}</b><br><span style="font-size:17px">올해 ${age}세 무렵 · 알아볼 것 ${L.length}가지</span>`;
+ $("list").innerHTML=L.map(k=>{const b=B[k];return `<div class="item"><h3>${esc(b[0])}</h3><div class="why">${esc(b[3])}</div><div>물어볼 곳: ${esc(b[2])}</div><a href="${esc(b[1])}">공식 안내 열기</a></div>`}).join('');
+ last=["[3분 내 자리 찾기 결과]","내 자리: "+st+" ("+age+"세 무렵)","하는 일: "+(work===null?"(안 고름)":WORK[work]),"마음 쓰이는 것: "+([...need].map(i=>NEED[i]).join(", ")||"(안 고름)"),"알아볼 것: "+L.map(k=>B[k][0]).join(" / ")].join("\n");
+ $("res").style.display="block";$("res").scrollIntoView({behavior:"smooth"});
+});
+$("copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(last);$("msg").textContent="복사했어요. 카톡에 붙여넣기 해서 보내 주세요.";$("copyArea").style.display="none"}
+ catch(e){$("copyArea").value=last;$("copyArea").style.display="block";$("copyArea").select();$("msg").textContent="아래 글을 길게 눌러 복사해 주세요."}
+});
+}
+</script>
+</body>
+</html>
