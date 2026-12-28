@@ -3,141 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내 자리, 다음 한 걸음</title>
-<meta name="claude:search" content="A Korean phone page that explains a family business idea: helping people at every life stage, from children to people over 80, see where they stand and what to check next. The reader taps one of eight life stages on a path to see its role, daily pattern, warning signs from official statistics and public support to look up, then answers three short questions and copies them to send by message. Warm, large type, like a life-cycle map.">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<title>3분 내 자리 찾기</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1d1712);--ink:light-dark(#2a1f17,#f6ece2);--soft:light-dark(#76624f,#c9b6a5);--card:light-dark(#fff,#2a211a);--line:light-dark(#ecdccb,#45362a);--acc:light-dark(#d9572b,#ff8a5c);--acc2:light-dark(#2f6f5e,#7cc7b0);--band:light-dark(#fbe3d3,#3a261b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#fffaf4;--ink:#2a1f17;--soft:#76624f;--card:#fff;--line:#ecdccb;--acc:#d9572b;--acc2:#2f6f5e;--band:#fbe3d3}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;line-height:1.2;margin:0 0 .4em}
-h1{font-size:clamp(32px,7.5vw,48px)}h2{font-size:clamp(25px,5.5vw,33px)}h3{font-size:21px}
-header{background:var(--band);padding:32px 18px 26px}
-.in,main{max-width:780px;margin:0 auto}
-main{padding:0 18px 60px}
-header p{font-size:20px;margin:.3em 0 0}
-section{margin-top:40px}
-.note{color:var(--soft);font-size:15px}
-.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
-.path button{font:700 17px/1.3 "Noto Sans KR",sans-serif;min-height:76px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;padding:8px 6px}
-.path button span{display:block;font-size:24px;color:var(--acc)}
-.path button small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
-.path button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
-.path button[aria-pressed=true] span,.path button[aria-pressed=true] small{color:#fff}
-#stage{background:var(--card);border:2px solid var(--acc);border-radius:18px;padding:20px 18px;margin-top:16px}
-.rows{display:grid;gap:10px;margin-top:8px}
-.rows div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:10px}
-.rows b{color:var(--acc2)}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.flow div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}
-.flow div b{display:block;font-size:28px;color:var(--acc)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
-.two div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
-.two h3{color:var(--acc2)}
-ul{margin:0;padding-left:1.1em}
-.warn{background:var(--band);border-radius:16px;padding:16px 18px;margin-top:14px}
-.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opts label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:10px 16px;min-height:48px;cursor:pointer;background:var(--bg)}
-.opts input{width:22px;height:22px;accent-color:var(--acc)}
-.opts label:has(input:checked){border-color:var(--acc);background:var(--band);font-weight:700}
-textarea{width:100%;min-height:84px;font:18px/1.6 "Noto Sans KR",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:32px;line-height:1.25;margin:0 0 6px}
+h2{font-size:24px;margin:28px 0 10px}
+.lead{margin:0 0 6px}
+.note{color:var(--soft);font-size:16px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+.q b.n{color:var(--acc)}
+select{width:100%;font:700 26px/1.3 inherit;font-family:inherit;padding:12px;border:3px solid var(--acc);border-radius:14px;background:#fff;color:var(--ink);margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.opts button{font:inherit;font-size:19px;min-height:60px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;padding:8px}
+.opts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.go{font:700 22px/1 inherit;font-family:inherit;width:100%;min-height:64px;border:0;border-radius:16px;background:var(--acc2);color:#fff;cursor:pointer;margin-top:10px}
+#res{display:none}
+.me{background:var(--acc2);color:#fff;border-radius:18px;padding:18px;margin-top:20px}
+.me b{font-size:26px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.item h3{margin:0 0 4px;font-size:21px}
+.item a{color:var(--acc2);font-weight:700;word-break:break-all}
+.why{color:var(--soft);font-size:16px}
+#msg{text-align:center;font-weight:700;color:var(--acc2);min-height:1.6em}
+#copyArea{display:none;width:100%;min-height:160px;font:16px/1.5 inherit;font-family:inherit;margin-top:8px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.btn{font:700 20px/1 "Noto Sans KR",sans-serif;border:0;border-radius:14px;padding:18px;min-height:56px;cursor:pointer;background:var(--acc2);color:#fff;width:100%}
-#msg{text-align:center;font-weight:700;color:var(--acc2);min-height:1.7em;margin-top:8px}
-#copyArea{display:none;margin-top:10px}
-@media(max-width:560px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.flow{grid-template-columns:minmax(0,1fr)}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
-<header><div class="in">
-<h1>누구나 지금 내 자리를 알면, 다음 걸음이 보여요</h1>
-<p>이건 우리 가족이 함께 해 볼 수 있는 사업 구상이에요. 아이부터 여든 넘은 어르신까지, 사람마다 <b>지금 인생의 어디쯤에 있는지</b>, 무엇을 챙기고 어떤 도움을 알아볼 수 있는지 알려 드리는 일이에요.</p>
-<div class="path" id="path" role="group" aria-label="생애주기 8단계"></div>
-<div id="stage" aria-live="polite"></div>
-<p class="note">먼저 내 나이·처지에 맞는 단계를 눌러 보세요. 숫자는 통계청 등 공식 통계에서 옮겼어요.</p>
-</div></header>
-
 <main>
-<section>
-<h2>이 사업이 하는 일</h2>
-<div class="flow">
-<div><b>1</b>질문지에 답해요<br><span class="note">눌러서 고르기만, 10~25분</span></div>
-<div><b>2</b>내 자리를 알아요<br><span class="note">나이·생활에 맞는 단계와 챙길 것</span></div>
-<div><b>3</b>알아볼 도움을 받아요<br><span class="note">공식 누리집 주소와 문의 전화</span></div>
-</div>
-<p>질문지는 이미 만들어 두었어요(8단계, 생활·일·가족·건강·혜택). 답은 서버에 남지 않고, 답한 사람이 직접 보내요.</p>
-</section>
+<h1>3분 내 자리 찾기</h1>
+<p class="lead">세 가지만 누르면, 지금 나에게 맞는 <b>나라 지원</b>과 <b>물어볼 곳</b>을 알려 드려요.</p>
+<p class="note">이름·전화번호는 묻지 않아요. 누른 답은 어디에도 저장되지 않아요.</p>
 
-<section>
-<h2>우리 가족이 함께 할 수 있는 일</h2>
-<div class="two">
-<div><h3>밖에서 — 얼굴 보고</h3><ul>
-<li>또래 어르신 옆에 앉아 질문지를 같이 눌러 드리기</li>
-<li>결과를 쉬운 말로 풀어 드리기 ("이건 주민센터에 물어보시면 돼요")</li>
-<li>스마트폰 교실·부모님 모임 때 함께 하기</li></ul></div>
-<div><h3>집에서 — 휴대폰으로</h3><ul>
-<li>질문지 링크를 보내 드리고 물음에 답하기</li>
-<li>자녀·손주 또래 단계 결과를 부모님들께 안내하기</li>
-<li>쓰는 분 이야기를 듣고 질문을 더 쉽게 고치기</li></ul></div>
-</div>
-<p>사람마다 자기 또래의 마음을 제일 잘 알아요. 어르신은 어르신을, 젊은 사람은 젊은 사람을, 부모는 부모를 도울 수 있어요. 가족 한 사람 한 사람이 한 단계씩 맡으면 8단계가 다 채워져요.</p>
-<div class="warn"><b>아직 구상 단계예요.</b> 사업은 부모님 이름으로 하고, 다른 가족은 옆에서 돕는 방식이에요. 돈을 받을지와 받는 방법, 개인정보를 다루는 규칙은 관계 기관에 글로 먼저 물어보고 정해요. 혜택을 <b>받을 수 있다고 판정하지는 않고</b>, 알아볼 공식 창구만 알려 드려요.</div>
-</section>
+<div class="q"><b class="n">①</b> 태어난 해를 골라 주세요
+<select id="yr" aria-label="태어난 해"></select></div>
 
-<section>
-<h2>먼저 내 자리부터 찾아봐요</h2>
-<p><a href="question.html"><b>‘생애주기 생활 질문지’</b></a>를 열어, 내 단계를 골라 직접 해 보세요. 우리 가족 한 사람 한 사람이 첫 손님이에요. 해 보면 어디가 어렵고 어디가 좋은지 제일 먼저 알게 돼요.</p>
-</section>
+<div class="q"><b class="n">②</b> 지금 하시는 일은?
+<div class="opts" id="work"></div></div>
 
-<section>
-<h2>내 생각 세 가지</h2>
-<div class="q"><h3>① 어느 단계 사람들을 제일 돕고 싶으세요? (여러 개)</h3><div class="opts" id="q1"></div></div>
-<div class="q"><h3>② 어떤 방식이 편하세요?</h3><div class="opts" id="q2"></div></div>
-<div class="q"><h3>③ 한 줄로 적어 주세요</h3><textarea id="q3" placeholder="예: 경로당 친구들한테 먼저 해 보고 싶다"></textarea></div>
-<button class="btn" id="copy">내 생각 복사하기</button>
+<div class="q"><b class="n">③</b> 요즘 마음 쓰이는 것 (여러 개 눌러도 돼요)
+<div class="opts" id="need"></div></div>
+
+<button class="go" id="go">내 자리 보기</button>
+
+<section id="res" aria-live="polite">
+<div class="me" id="me"></div>
+<h2>지금 알아볼 것</h2>
+<div id="list"></div>
+<p class="note">여기 나온 것은 '받을 수 있다'는 판정이 아니에요. 조건은 적힌 곳에 물어보세요. (공식 누리집 정보, 2026년 12월 기준)</p>
+<button class="go" id="copy">가족에게 보내기 (복사)</button>
 <div id="msg"></div>
-<textarea id="copyArea" readonly aria-label="복사할 답"></textarea>
-<p class="note">카톡 대화창에 붙여넣기 해서 보내 주세요. 이 페이지는 답을 어디에도 저장하거나 보내지 않아요.</p>
+<textarea id="copyArea" readonly aria-label="복사할 글"></textarea>
+<p class="note">더 자세히 하고 싶으면 <a href="question.html">자세한 질문지</a> · 이 서비스가 궁금하면 <a href="about.html">소개</a></p>
 </section>
 </main>
 
 <script>
 {
-const S=[
- {n:"①",t:"아동·청소년",a:"6~18세",r:"학생. 사교육 참여 75.7%",d:"고등학생 하루 공부 6시간 37분, 잠 8시간 1분",w:"중·고생 스트레스 느낌 41.1%, 아침 거름 44.6%",b:"아동수당, 청소년상담 1388"},
- {n:"②",t:"대학생",a:"18~29세",r:"학생",d:"평일 학교 공부 2시간 8분, 20대 잠 8시간 15분",w:"졸업까지 평균 4년 5.7개월",b:"국가장학금, 학자금대출, 청년월세 지원"},
- {n:"③",t:"청년 구직·첫 직장",a:"18~39세",r:"15~29세 고용률 43.8%",d:"첫 일자리까지 평균 11.2개월",w:"일자리 없는 졸업생 25.3%가 '그냥 시간 보냄'",b:"국민취업지원제도, 국민내일배움카드, 청년월세 지원"},
- {n:"④",t:"신혼·영유아 부모",a:"20~49세",r:"첫째 아이 낳는 나이 평균 33.2세",d:"아이 있는 기혼 청년 집안일·돌봄 하루 4시간 15분",w:"30대 여가 3시간 59분(모든 나이 중 가장 적음)",b:"부모급여, 아동수당, 첫만남이용권, 육아휴직급여"},
- {n:"⑤",t:"중년 직장인",a:"35~64세",r:"40~64세 등록취업자 67.9%",d:"40대 해야 하는 일 시간 8시간 41분(가장 많음)",w:"50대 잠 7시간 40분(가장 짧음), 일하는 사람 84.3% 일 끝나면 피곤",b:"중장년내일센터, 노후준비서비스, 가족돌봄휴가"},
- {n:"⑥",t:"은퇴 준비",a:"55~64세",r:"55~64세 고용률 71.5%",d:"55~79세 69.2%가 계속 일하고 싶어 함, 바라는 나이 평균 73.6세",w:"오래 다닌 일을 그만둔 이유 1위 '사업 부진·문 닫음' 24.9%",b:"노후준비서비스(내연금), 중장년내일센터, 치매 조기검진(치매안심센터)"},
- {n:"⑦",t:"활동기 어르신",a:"65~79세",r:"65세 이상 고용률 39.5%, 농가 경영주 평균 67.7세",d:"65세 이상 여가 하루 7시간 3분, 그중 TV·휴대폰 같은 미디어 4시간 6분",w:"만성질환 평균 2.2개, 혼자 사는 분 32.8%",b:"기초연금, 노인일자리, 경로우대, AI디지털배움터"},
- {n:"⑧",t:"후기 어르신",a:"80세 이상",r:"80세 이상 장기요양 인정 32.9%",d:"돌봄이 필요한 분(나이 상관없이) 잠 9시간 33분",w:"85세 이상 '도움받을 사람 없음' 12.9%",b:"장기요양 등급 신청, 노인맞춤돌봄서비스"}];
 const $=i=>document.getElementById(i);
-$("path").innerHTML=S.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><span>${s.n}</span>${s.t}<small>${s.a}</small></button>`).join('');
-function show(i){
- const s=S[i];
- document.querySelectorAll('#path button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
- $("stage").innerHTML=`<h3>${s.n} ${s.t} <span class="note">(${s.a})</span></h3><div class="rows">
- <div><b>지금 자리</b><span>${s.r}</span></div>
- <div><b>하루 모습</b><span>${s.d}</span></div>
- <div><b>조심할 것</b><span>${s.w}</span></div>
- <div><b>알아볼 도움</b><span>${s.b}</span></div></div>`;
+const NOW=new Date().getFullYear();
+$("yr").innerHTML='<option value="">눌러서 고르기</option>'+Array.from({length:100},(_,i)=>NOW-5-i).map(y=>`<option value="${y}">${y}년</option>`).join('');
+const WORK=["일하고 있어요","쉬는 중이에요","학생이에요"];
+const NEED=["돈·생활비","건강","일자리","돌봄(아이·부모님)","집","배움·휴대폰"];
+let work=null;const need=new Set();
+$("work").innerHTML=WORK.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${t}</button>`).join('');
+$("need").innerHTML=NEED.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${t}</button>`).join('');
+$("work").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;work=+b.dataset.i;$("work").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("need").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;need.has(i)?need.delete(i):need.add(i);b.setAttribute("aria-pressed",need.has(i))});
+const ST=[[0,18,"① 아동·청소년"],[19,24,"② 대학생·청년"],[25,34,"③ 청년 구직·첫 직장"],[35,49,"④ 아이 키우는 때"],[50,59,"⑤ 중년"],[60,64,"⑥ 은퇴 준비"],[65,79,"⑦ 활동기 어르신"],[80,200,"⑧ 후기 어르신"]];
+const B={
+ finder:["내 혜택 한 번에 찾기 (정부24 혜택알리미)","https://plus.gov.kr/portal/benefitV2","☎1588-2188","모든 부처·지자체 지원을 내 상황에 맞춰 알려 주는 나라 서비스"],
+ pension:["기초연금","https://nps.or.kr/pbcpgdnc/mainbiz/getOHAG0059M0.do","주민센터 · ☎1355","만 65세 이상, 소득 기준 있음"],
+ pensionSoon:["기초연금 — 65세가 되면","https://nps.or.kr/pbcpgdnc/mainbiz/getOHAG0059M0.do","☎1355","65세 생일이 가까우면 미리 알아보기"],
+ fare:["경로우대 (교통·공공시설)","https://www.law.go.kr/법령/노인복지법/제26조","주민센터","65세 이상, 시설·지역마다 다름"],
+ care:["노인맞춤돌봄서비스","https://www.mohw.go.kr/menu.es?mid=a10712010400","행정복지센터 · ☎129","65세 이상, 돌봄이 필요한 분"],
+ seniorJob:["노인일자리 및 사회활동","https://www.seniorro.or.kr","주민센터","60세 이상(종류마다 다름)"],
+ dementia:["치매 조기검진 (치매안심센터)","https://www.mohw.go.kr/menu.es?mid=a10712010100","☎1899-9988","진단받지 않은 주민 누구나"],
+ eye:["노인 안검진·개안수술비","https://www.mohw.go.kr/menu.es?mid=a10712010300","보건소","60세 이상"],
+ ltc:["장기요양 등급 신청","https://www.nhis.or.kr/static/html/wbda/c/wbdac02.html","☎1577-1000","65세 이상 또는 노인성 질병, 가족이 대신 신청 가능"],
+ checkup:["국가건강검진","https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do","☎1577-1000","건강보험 가입자 2년마다"],
+ retire:["노후준비서비스 (내연금)","https://www.mohw.go.kr/menu.es?mid=a10711010100","☎1355","누구나 노후 준비 상담"],
+ midJob:["중장년내일센터","https://www.work24.go.kr/wk/u/a/1000/seniorCenterInfo.do","☎1350","40세 이상 재취업·전직 무료 지원"],
+ jobSupport:["국민취업지원제도","https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do?intro=8","고용센터 · ☎1350","15~69세 구직자"],
+ card:["국민내일배움카드","https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=216","☎1350","직업훈련비 지원(일부 제외)"],
+ rent:["청년월세 지원","https://www.myhome.go.kr/hws/portal/dgn/selectSelfDiagnosisYouthHousView.do","☎1599-0001","19~34세 따로 사는 무주택 청년"],
+ scholar:["국가장학금","https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_12_01_01_01p","☎1599-2000","대학생, 소득·성적 기준"],
+ loan:["학자금대출","https://www.kosaf.go.kr/ko/tuition.do?pg=tuition02","☎1599-2000","대학생·대학원생"],
+ youth1388:["청소년상담 1388","https://www.mogef.go.kr/cc/ccy/cc_ccy_f001.do","☎1388","9~24세와 보호자 누구나"],
+ childCare:["아이돌봄서비스","https://www.mogef.go.kr/sp/fam/sp_fam_f001.do","☎1577-2514","만 12세 이하 아이가 있다면"],
+ childAllow:["아동수당","https://www.mohw.go.kr/menu.es?mid=a10711030100","주민센터 · ☎129","만 9세 미만 아이가 있다면"],
+ parentPay:["부모급여","https://www.mohw.go.kr/menu.es?mid=a10711030600","주민센터 · ☎129","2세 미만 아이가 있다면"],
+ famLeave:["가족돌봄휴가·휴직","https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20240500630","☎1350","일하면서 가족을 돌봐야 할 때"],
+ digital:["AI디지털배움터 (디지털 교육)","https://www.korea.kr/news/policyNewsView.do?newsId=148964030","주민센터·도서관","휴대폰·컴퓨터 배우기"],
+ culture:["문화누리카드","https://www.mnuri.kr","☎1544-3412","6세 이상 기초생활수급자·차상위"]
+};
+function pick(age,w,n){
+ const L=[],add=k=>{if(!L.includes(k))L.push(k)},h=i=>n.has(i);
+ if(age>=65){add("pension");add("fare")}
+ if(age>=63&&age<65)add("pensionSoon");
+ if(age>=65&&(h(3)||h(0)))add("care");
+ if(age>=60&&(w===1||h(2)||h(0)))add("seniorJob");
+ if(age>=60&&h(1)){add("dementia");add("eye")}
+ if(age>=80||(age>=65&&h(3)))add("ltc");
+ if(age>=20&&h(1))add("checkup");
+ if(age>=40&&age<65&&h(0))add("retire");
+ if(age>=40&&age<65&&h(2))add("midJob");
+ if(age>=15&&age<70&&w===1&&h(2))add("jobSupport");
+ if(age>=15&&age<75&&(h(2)||(h(5)&&age<60)))add("card");
+ if(age>=19&&age<35&&h(4))add("rent");
+ if(w===2&&age>=18&&age<40){add("scholar");add("loan")}
+ if(age>=9&&age<25)add("youth1388");
+ if(age>=20&&age<50&&h(3)){add("childAllow");add("parentPay");add("childCare")}
+ if(age>=35&&age<65&&w===0&&h(3))add("famLeave");
+ if(age>=50&&h(5))add("digital");
+ if(h(0))add("culture");
+ add("finder");
+ return L;
 }
-$("path").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
-$("stage").innerHTML='<p class="big">위에서 내 단계를 눌러 보세요.</p>';
-const Q1=S.map(s=>s.n+" "+s.t),Q2=["얼굴 보고 옆에서","휴대폰으로","둘 다 좋아요","아직 잘 모르겠어요"];
-$("q1").innerHTML=Q1.map((t,i)=>`<label><input type="checkbox" id="q1_${i}" value="${i}">${t}</label>`).join('');
-$("q2").innerHTML=Q2.map((t,i)=>`<label><input type="radio" name="q2" id="q2_${i}" value="${i}">${t}</label>`).join('');
-const got=(id,arr)=>[...document.querySelectorAll(`#${id} input:checked`)].map(x=>arr[+x.value]).join(", ")||"(안 고름)";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let last="";
+$("go").addEventListener("click",()=>{
+ const y=+$("yr").value;
+ if(!y){$("yr").focus();$("yr").style.borderColor="#b00020";return}
+ const age=NOW-y,st=ST.find(s=>age>=s[0]&&age<=s[1])[2];
+ const L=pick(age,work,need);
+ $("me").innerHTML=`지금 내 자리<br><b>${esc(st)}</b><br><span style="font-size:17px">올해 ${age}세 무렵 · 알아볼 것 ${L.length}가지</span>`;
+ $("list").innerHTML=L.map(k=>{const b=B[k];return `<div class="item"><h3>${esc(b[0])}</h3><div class="why">${esc(b[3])}</div><div>물어볼 곳: ${esc(b[2])}</div><a href="${esc(b[1])}">공식 안내 열기</a></div>`}).join('');
+ last=["[3분 내 자리 찾기 결과]","내 자리: "+st+" ("+age+"세 무렵)","하는 일: "+(work===null?"(안 고름)":WORK[work]),"마음 쓰이는 것: "+([...need].map(i=>NEED[i]).join(", ")||"(안 고름)"),"알아볼 것: "+L.map(k=>B[k][0]).join(" / ")].join("\n");
+ $("res").style.display="block";$("res").scrollIntoView({behavior:"smooth"});
+});
 $("copy").addEventListener("click",async()=>{
- const t=["[내 생각 — 생애주기 사업]","① 돕고 싶은 단계: "+got("q1",Q1),"② 편한 방식: "+got("q2",Q2),"③ 한 줄: "+($("q3").value.trim()||"(안 씀)")].join("\n");
- try{await navigator.clipboard.writeText(t);$("msg").textContent="복사했어요. 카톡에 붙여넣기 해서 보내 주세요.";$("copyArea").style.display="none"}
- catch(e){$("copyArea").value=t;$("copyArea").style.display="block";$("copyArea").select();$("msg").textContent="아래 글을 길게 눌러 복사해 주세요."}
+ try{await navigator.clipboard.writeText(last);$("msg").textContent="복사했어요. 카톡에 붙여넣기 해서 보내 주세요.";$("copyArea").style.display="none"}
+ catch(e){$("copyArea").value=last;$("copyArea").style.display="block";$("copyArea").select();$("msg").textContent="아래 글을 길게 눌러 복사해 주세요."}
 });
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
