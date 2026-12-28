@@ -7,7 +7,7 @@
  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  const b=document.createElement("button");b.id="fbBtn";b.type="button";b.textContent="💬 의견 보내기";
  const box=document.createElement("div");box.id="fbBox";
- box.innerHTML='<b>어렵거나 바꿨으면 하는 점을 적어 주세요</b><textarea id="fbTxt" aria-label="의견"></textarea><button type="button" id="fbSend">보내기</button> <span id="fbMsg" aria-live="polite"></span><div style="font-size:14px;color:#666;margin-top:6px">이름·연락처는 적지 마세요. 누르실 때만 만든 가족의 컴퓨터로 갑니다.</div>';
+ box.innerHTML='<b>어렵거나 바꿨으면 하는 점을 적어 주세요</b><textarea id="fbTxt" aria-label="의견"></textarea><button type="button" id="fbSend">보내기</button> <span id="fbMsg" aria-live="polite"></span><div style="font-size:14px;color:#666;margin-top:6px">이름·연락처·병명은 적지 마세요. 누르실 때만 만든 가족의 컴퓨터로 갑니다.</div>';
  document.body.appendChild(b);document.body.appendChild(box);
  b.onclick=()=>{box.style.display=box.style.display==="block"?"none":"block"};
  box.querySelector("#fbSend").onclick=async()=>{
