@@ -349,7 +349,7 @@ function result(){
  <p class="hint">답에 맞춰 '한번 살펴볼 만한' 공식 안내를 골랐어요. 받을 수 있는지는 여기서 정하지 않습니다. 공식 누리집이나 주민센터에서 확인하세요.</p>
  ${bs.length?bs.map(b=>`<div class="ben"><b>${esc(b.name)}</b><span class="hint">${esc(b.who)}</span>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.urlLabel||b.url)}</a>`:""}${b.ask?`<span class="hint">문의: ${esc(b.ask)}</span>`:""}</div>`).join(""):`<p class="hint">지금 답으로는 고른 것이 없어요.</p>`}</div>
  <div class="card"><h3>보내기 (직접 고르세요)</h3><p class="hint">받는 사람: ${esc(TO)}. 보관: ${esc(RET)}</p><ol class="steps"><li>아래 <b>[글 복사하기]</b>를 누르세요.</li><li>카카오톡에서 그 사람 대화방의 입력칸을 길게 누르고 <b>붙여넣기</b>를 누르세요.</li><li><b>보내기</b>를 누르면 끝입니다.</li></ol>
- <button class="big" id="send">가족에게 바로 보내기</button><div class="hint" id="smsg" aria-live="polite"></div><p class="hint">바로 보내기를 누르면 이 글이 질문지를 보낸 가족의 컴퓨터로 갑니다. 안 되면 아래 [글 복사하기]로 카톡에 붙여 주세요.</p>
+ <button class="big" id="send">가족에게 바로 보내기</button><div class="hint" id="smsg" aria-live="polite"></div><p class="hint">바로 보내기를 누르면 이 글이 질문지를 보낸 가족의 컴퓨터로 갑니다. 안 되면 아래 [글 복사하기]로 카톡에 붙여 주세요. '기타' 칸에는 이름·연락처·병명은 적지 마세요.</p>
  <button class="big" id="cp">글 복사하기</button><div class="hint" id="msg" aria-live="polite"></div>
  <textarea id="out" readonly>${esc(t)}</textarea>
  <div class="hint">복사가 안 되면 위 글을 길게 눌러 '모두 선택' → '복사' 하세요. 이 글은 직접 누르실 때만 전해지고, 저절로 보내지지 않습니다.</div></div>
