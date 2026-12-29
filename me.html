@@ -61,6 +61,13 @@ select.yr{min-width:0;max-width:100%;font:inherit;font-size:1.8rem;font-weight:7
 .todo{margin:0;padding-left:1.4em}.todo li{margin:6px 0}
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .main>*{min-width:0}
+.priv{font-weight:700;font-size:1.05rem}
+.pct{background:var(--on);color:var(--onfg);border-radius:12px;padding:12px;display:grid;gap:4px}
+.pct .hint{color:inherit;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.95rem;font-weight:700;border:2px solid var(--acc);color:var(--acc);border-radius:20px;padding:2px 10px}
+.chip.zero{border-color:var(--line);color:var(--mut);font-weight:400}
+.grp{margin:6px 0 0;font-size:1.1rem}
 .sec{font-size:1.05rem;font-weight:700;color:var(--acc);margin-top:8px}
 @media (min-width:1000px){
  .w{max-width:1100px}
@@ -87,7 +94,7 @@ const QD=JSON.parse(document.getElementById("qdata").textContent);
 const D=QD.sections,SC=QD.scales,ST=QD.stages,FACE=["😟","🙁","😐","🙂","😄"];
 const NOW=new Date().getFullYear();
 const KEY="me_set1_v1";
-const DEMO=new URLSearchParams(location.search).get("demo")==="1";
+const DEMO=new URLSearchParams(location.search).get("demo");
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KN=(d,i)=>`D${d}.${i+1}`;
@@ -125,6 +132,82 @@ function rule(r,c){
  return false}
 function benefits(){const c=ctx();return QD.benefits.filter(b=>inSt(b)&&b.when.every(r=>rule(r,c)))}
 
+/* ==== v2 (T63): 우리 가족 소득·재산 + 돌봄 + 생활 지원 목록 넓히기 ====
+   - question.html 의 qdata·rule()은 그대로 두고, 여기 ME_BEN 과 rule2() 를 더한다.
+   - 2027년 기준 중위소득(원/월): 보건복지부 누리집 '기준 중위소득' 표
+     https://www.mohw.go.kr/menu.es?mid=a10708010900  (2026-12-29 열어 확인)
+     1인 2,736,042 · 2인 4,480,645 · 3인 5,718,091 · 4인 6,929,885 · 5인 8,063,019 · 6인 9,129,201 · 7인 10,152,665
+   - 아래 '약 ○%'는 월 소득 구간만으로 본 대략값이다. 소득인정액(소득+재산 환산)과 다르다. 받을 수 있는지 정하지 않는다.
+   - 각 항목의 source 는 열어 확인한 공식 누리집 주소, checked 는 확인한 날. */
+const MED27={1:2736042,2:4480645,3:5718091,4:6929885,5:8063019,6:9129201,7:10152665};
+const MED_SRC="2027년 기준 중위소득: 보건복지부 누리집 '기준 중위소득' 표 (2026-12-29 확인)";
+const INC=[["없음",0,0],["100만원 미만",0,100],["100~200만원",100,200],["200~300만원",200,300],["300~400만원",300,400],["400~500만원",400,500],["500~700만원",500,700],["700~1,000만원",700,1000],["1,000만원 넘음",1000,null]];
+const AST=[["5천만원 미만",0,5000],["5천만~1억원",5000,10000],["1억~2억 4천만원 미만",10000,24000],["2억 4천만~4억원",24000,40000],["4억~7억원",40000,70000],["7억원 넘음",70000,null]];
+const UNK=["잘 모르겠음","말하기 싫음"];
+const FAM={id:"F",t:"우리 가족 소득·재산 (안 골라도 돼요)",q:[
+ {t:"함께 사는 가족은 모두 몇 명인가요? (나 포함)",y:"one",o:["1명","2명","3명","4명","5명","6명","7명 이상"]},
+ {t:"한 달 가구 소득은 모두 합쳐 얼마쯤인가요? (세금 떼기 전, 함께 사는 가족 모두)",y:"one",o:[...INC.map(x=>x[0]),...UNK],h:"정확한 숫자는 적지 않아요. 구간만 골라요."},
+ {t:"가족의 재산(집·땅·예금 등)을 모두 합치면 얼마쯤인가요? (빚 빼기 전)",y:"one",o:[...AST.map(x=>x[0]),...UNK]},
+ {t:"가족의 빚은 모두 합쳐 얼마쯤인가요?",y:"one",o:["없음","1천만원 미만","1천만~5천만원","5천만~1억원","1억원 넘음",...UNK]},
+ {t:"자동차가 있나요?",y:"one",o:["없음","있음 (1천만원 미만)","있음 (1천만원 이상)",...UNK]},
+ {t:"사는 집은 어떤 형태인가요?",y:"one",o:["자기 집","전세","월세","내 집 없음 (가족 집 등)","기타"]},
+ {t:"한 달 건강보험료는 얼마쯤인가요? (안 골라도 돼요)",y:"one",o:["5만원 미만","5~10만원","10~20만원","20만원 넘음","의료급여를 받음",...UNK]},
+ {t:"지금 가족이 받고 있는 것을 모두 골라 주세요.",y:"many",o:["생계급여","의료급여","주거급여","교육급여","기초연금","장애인연금","장기요양","근로·자녀장려금","없음","잘 모르겠음"]}]};
+const CARE={id:"C",t:"돌봄",q:[
+ {t:"돌봄이 필요한 가족이 있나요? 모두 골라 주세요.",y:"many",o:["아이 (12세 이하)","어르신","장애가 있는 가족","오래 아픈 가족","기억력이 많이 떨어진 가족","없음"],h:"병 이름은 적지 않아요. 고르기만 해요."},
+ {t:"가족 중 장기요양등급을 받은 분이 있나요?",y:"one",o:["있음","신청 중","없음","잘 모르겠음"]},
+ {t:"가족 중 장애인 등록을 한 분이 있나요?",y:"one",o:["있음","없음","잘 모르겠음"]},
+ {t:"우리 가족에 해당하는 것을 모두 골라 주세요.",y:"many",o:["혼자 사시는 어르신이 있음","한부모·조손 가정","다문화 가정","국가보훈대상 가족","가족을 돌보는 13~34세 청년이 있음","초·중·고 다니는 자녀가 있음","19세 미만 자녀 2명 이상","최근 갑자기 생계가 어려워짐 (실직·폐업·큰 병 등)","해당 없음"]}]};
+const band=(T,k)=>{const x=T.find(r=>r[0]===A[k]);return x?[x[1],x[2]]:null};
+const famN=()=>{const v=A["DF.1"];return v?Math.min(7,parseInt(v)):null};
+/* 소득만으로 본 기준 중위소득 대비 % 구간 [낮은 끝, 높은 끝(없으면 null)] */
+function pctRange(){
+ const n=famN(),b=band(INC,"DF.2");
+ if(n&&b){const m=MED27[n]/10000;return [Math.round(b[0]/m*100),b[1]===null?null:Math.round(b[1]/m*100)]}
+ const s={"0~50%":[0,50],"51~75%":[51,75],"76~100%":[76,100],"101~200%":[101,200],"200% 넘음":[201,null]}[A["D30.2"]];
+ return s||null}
+function pctText(){const p=pctRange();if(!p)return "";
+ const src=famN()&&band(INC,"DF.2")?`${famN()}${famN()===7?"명 이상":"명"} 가구 · 한 달 ${A["DF.2"]}`:`직접 고른 구간 (${A["D30.2"]})`;
+ return `가구 소득이 기준 중위소득의 <b>약 ${p[1]===null?p[0]+"% 넘음":p[0]+"~"+p[1]+"%"}</b> 쯤 <span class="hint">(${esc(src)}, 대략 보기)</span>`}
+function rule2(r,c){
+ if(r.includes("||"))return r.split("||").some(x=>rule2(x,c));
+ let m=r.match(/^pct<=(\d+)$/);if(m){const p=pctRange();return !!p&&p[0]<=+m[1]}
+ m=r.match(/^asset<(\d+)$/);if(m){const a=band(AST,"DF.3");return !!a&&a[0]<+m[1]}
+ m=r.match(/^incm<=(\d+)$/);if(m){const b=band(INC,"DF.2");return !!b&&b[0]<=+m[1]}
+ if(r==="recv_any")return ["생계급여","의료급여","주거급여","교육급여"].some(v=>has("DF.8",v));
+ return rule(r,c)}
+/* area: 소득·돌봄·주거·일자리·건강·교육·생활. dup: 같은 혜택이 qdata 쪽에서 이미 나오면 이 항목은 숨김 */
+const ME_BEN=[
+ {id:"livelihood",area:"소득",name:"생계급여 (기초생활보장)",who:"소득인정액이 기준 중위소득 32% 이하인 가구. 따로 사는 1촌 등 부양의무자의 소득·재산이 아주 많으면 제외될 수 있음 (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10708010300",urlLabel:"보건복지부 수급자 선정기준",ask:"주민센터 · ☎129",when:["pct<=32","!has:DF.8=생계급여"],checked:"2026-12-29"},
+ {id:"medical_aid",area:"건강",name:"의료급여",who:"생활이 어려운 저소득 국민의 의료비를 나라가 보장하는 제도. 선정기준은 기준 중위소득 40% (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10708030100",urlLabel:"보건복지부 의료급여",ask:"주민센터 · ☎129",when:["pct<=40","!has:DF.8=의료급여"],checked:"2026-12-29"},
+ {id:"housing_benefit",area:"주거",name:"주거급여 (월세 지원·집 고치기)",who:"부양의무자와 상관없이 가구의 소득인정액이 기준 중위소득 48% 이하인 가구. 세 사는 집은 실제 임차료를 기준임대료 안에서, 자기 집은 수선을 지원 (LH 안내)",url:"https://lh.or.kr/menu.es?mid=a10401050100",urlLabel:"LH 주거급여 안내",ask:"주민센터 · ☎1600-0777",when:["pct<=48","!has:DF.8=주거급여"],dup:["housing_repair"],checked:"2026-12-29"},
+ {id:"edu_benefit",area:"교육",name:"교육급여",who:"초·중·고 학생이 있는 가구 중 소득인정액이 기준 중위소득 50% 이하. 부양의무자 기준 없음 (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10708010300",urlLabel:"보건복지부 수급자 선정기준",ask:"주민센터 · ☎129",when:["pct<=50","has:DC.4=초·중·고 다니는 자녀가 있음","!has:DF.8=교육급여"],checked:"2026-12-29"},
+ {id:"emergency_welfare",area:"소득",name:"긴급복지지원",who:"갑작스러운 위기(주소득자 사망·실직·큰 병이나 다침 등)로 생계가 어려워진 저소득 가구. 소득 기준 중위소득 75% 이하, 재산 기준 있음 (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10708010100",urlLabel:"보건복지부 긴급복지지원",ask:"☎129 (24시간) · 주민센터",when:["has:DC.4=최근 갑자기 생계가 어려워짐 (실직·폐업·큰 병 등)","pct<=75"],checked:"2026-12-29"},
+ {id:"eitc",area:"소득",name:"근로장려금·자녀장려금",who:"근로·사업소득이 있는 가구. 2025년 연 총소득이 단독 2,200만원·홑벌이 3,200만원·맞벌이 4,400만원 미만(자녀장려금은 7,000만원 미만), 재산 합계 2.4억원 미만 (국세청 안내)",url:"https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7783",urlLabel:"국세청 근로·자녀장려금 신청자격",ask:"☎126 (국세청)",when:["working","asset<24000","incm<=583","!has:DF.8=근로·자녀장려금"],checked:"2026-12-29"},
+ {id:"disability_pension",area:"소득",name:"장애인연금",who:"18세 이상 중증장애인 중 본인·배우자 소득인정액이 선정기준액 이하인 분 (2026년 배우자 없으면 140만원, 있으면 224만원, 보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10710030100",urlLabel:"보건복지부 장애인연금",ask:"주민센터 · ☎129",when:["has:DC.3=있음","!has:DF.8=장애인연금"],checked:"2026-12-29"},
+ {id:"disability_activity",area:"돌봄",name:"장애인활동지원",who:"6세 이상 65세 미만 등록장애인 중 서비스 지원 종합조사 점수가 기준 이상인 분 (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10710040700",urlLabel:"보건복지부 장애인활동지원",ask:"주민센터 · ☎129",when:["has:DC.3=있음"],checked:"2026-12-29"},
+ {id:"ltc_family",area:"돌봄",name:"장기요양 등급 신청 (가족)",who:"65세 이상, 또는 65세 미만이라도 치매·뇌혈관질환 등 노인성 질병이 있는 분. 가족이 대신 신청할 수 있음 (국민건강보험공단 안내)",url:"https://www.nhis.or.kr/static/html/wbda/c/wbdac02.html",urlLabel:"국민건강보험공단 장기요양인정 신청",ask:"공단 지사 · ☎1577-1000",when:["has:DC.1=어르신||has:DC.1=기억력이 많이 떨어진 가족","!has:DC.2=있음","!has:DC.2=신청 중"],dup:["ltc_application","ltc_application_p"],checked:"2026-12-29"},
+ {id:"custom_care_family",area:"돌봄",name:"노인맞춤돌봄서비스 (혼자 사시는 어르신)",who:"65세 이상 기초생활수급자·차상위·기초연금 수급자 중 혼자 사시는 등 돌봄이 필요한 어르신 (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10712010400",urlLabel:"보건복지부 노인맞춤돌봄서비스",ask:"주소지 행정복지센터 · ☎129",when:["has:DC.4=혼자 사시는 어르신이 있음"],dup:["custom_care"],checked:"2026-12-29"},
+ {id:"dementia_family",area:"건강",name:"치매 조기검진 (치매안심센터)",who:"치매·경도인지장애 진단을 받지 않은 모든 주민. 60세 이상·소득 기준 해당 시 정밀검사비 지원 (보건복지부 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10712010100",urlLabel:"보건복지부 치매조기검진사업",ask:"주소지 치매안심센터 · ☎1899-9988",when:["has:DC.1=기억력이 많이 떨어진 가족"],dup:["dementia_screening"],checked:"2026-12-29"},
+ {id:"child_care_family",area:"돌봄",name:"아이돌봄서비스",who:"만 12세 이하 아동 시간제 돌봄, 만 36개월 이하 영아 종일 돌봄. 정부지원은 기준 중위소득 250% 이하 차등, 한부모·조손가족 포함 (성평등가족부 안내)",url:"https://www.mogef.go.kr/sp/fam/sp_fam_f001.do",urlLabel:"성평등가족부 아이돌봄 지원사업",ask:"주민센터 · ☎1577-2514",when:["has:DC.1=아이 (12세 이하)"],dup:["child_care_service","child_care_service_p"],checked:"2026-12-29"},
+ {id:"young_carer",area:"돌봄",name:"가족돌봄 청년 자기돌봄비",who:"가족을 돌보는 13세 이상 34세 이하 아동·청년 (병역 기간 가산). 기준 중위소득 등 기준을 채우면 1회 200만원 이용권, 그 밖의 서비스 연계 (법제처 찾기쉬운 생활법령)",url:"https://www.easylaw.go.kr/CSA/template/hwp/csm/3019/3-2-1-1/parsed/content.view.html",urlLabel:"찾기쉬운 생활법령 — 가족돌봄 아동·청년 지원",ask:"시·군·구청 · 주민센터 · ☎129",when:["has:DC.4=가족을 돌보는 13~34세 청년이 있음"],checked:"2026-12-29"},
+ {id:"catastrophic_medical",area:"건강",name:"재난적의료비 지원",who:"기준 중위소득 100% 이하 중심(넘으면 개별심사), 가구 재산 7억원 이하, 본인부담 의료비가 연소득에 비해 큰 경우. 퇴원·최종진료 다음날부터 180일 안에 신청 (국민건강보험공단 안내)",url:"https://www.nhis.or.kr/renewal_popup/poster/20260701_poster_longdesc_1.html",urlLabel:"국민건강보험공단 재난적의료비 리플릿",ask:"☎1577-1000 · ☎129",when:["has:DC.1=오래 아픈 가족","!has:DF.3=7억원 넘음"],checked:"2026-12-29"},
+ {id:"copay_cap",area:"건강",name:"본인부담상한제",who:"1년 동안 낸 건강보험 본인부담금이 개인별 상한액을 넘으면 넘은 돈을 공단이 돌려주는 제도 (정책브리핑 2023-08-29, 보건복지부)",url:"https://www.korea.kr/news/policyNewsView.do?newsId=148919473",urlLabel:"정책브리핑 — 본인부담상한액 초과 환급",ask:"☎1577-1000",when:["has:DC.1=오래 아픈 가족||has:DC.1=기억력이 많이 떨어진 가족||has:DC.1=장애가 있는 가족"],checked:"2026-12-29"},
+ {id:"energy_voucher",area:"생활",name:"에너지바우처 (냉난방비)",who:"생계·의료·주거·교육급여 중 하나 이상을 받으면서, 노인·영유아·장애인·임산부·중증질환자·한부모·소년소녀가정·다자녀 세대원이 있는 세대 (복지로 2026년 신청 안내)",url:"https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309896_1141.html",urlLabel:"복지로 2026년 에너지바우처 신청 안내",ask:"☎1600-3190 · 주민센터",when:["recv_any"],checked:"2026-12-29"},
+ {id:"telecom_discount",area:"생활",name:"저소득층 통신요금 감면",who:"생계·의료·주거·교육급여 수급자 (급여 종류에 따라 감면 방식이 다름, 보건복지부 각종 감면제도 안내)",url:"https://www.mohw.go.kr/menu.es?mid=a10708010800",urlLabel:"보건복지부 각종감면제도 안내",ask:"주민센터",when:["recv_any"],checked:"2026-12-29"},
+ {id:"culture_card_family",area:"생활",name:"문화누리카드",who:"6세 이상 기초생활수급자·차상위계층 (문화누리카드 누리집)",url:"https://www.mnuri.kr",urlLabel:"문화누리카드 누리집",ask:"주민센터 · ☎1544-3412",when:["recv_any"],dup:["culture_card"],checked:"2026-12-29"}];
+/* qdata 항목의 분야 */
+const AREA_OF={basic_pension:"소득",basic_pension_soon:"소득",nps_work:"소득",retirement_prep:"소득",child_allowance:"소득",child_allowance_p:"소득",parent_pay:"소득",first_meeting_voucher:"소득",childbenefit_reform_2027:"소득",parental_leave_pay:"소득",
+ custom_care:"돌봄",child_care_service:"돌봄",child_care_service_p:"돌봄",dream_start:"돌봄",dream_start_p:"돌봄",ltc_application:"돌봄",ltc_application_p:"돌봄",family_care_leave:"돌봄",youth_counsel_1388:"돌봄",youth_counsel_1388_u:"돌봄",out_of_school_youth:"돌봄",
+ housing_repair:"주거",youth_rent:"주거",youth_rent_u:"주거",
+ senior_jobs:"일자리",job_support:"일자리",tomorrow_card:"일자리",youth_challenge:"일자리",midlife_job_center:"일자리",
+ health_check:"건강",dementia_screening:"건강",senior_eye_care:"건강",preconception_check:"건강",
+ national_scholarship:"교육",multichild_scholarship:"교육",work_study:"교육",student_loan:"교육",digital_edu:"교육",
+ culture_card:"생활",senior_fare:"생활",benefit_finder:"생활"};
+const AREAS=[["소득","💰"],["돌봄","🤝"],["주거","🏠"],["일자리","🛠️"],["건강","🩺"],["교육","📚"],["생활","🧺"]];
+function allBenefits(){const c=ctx(),base=benefits().map(b=>({...b,area:AREA_OF[b.id]||"생활"})),ids=base.map(b=>b.id);
+ return base.concat(ME_BEN.filter(b=>!(b.dup||[]).some(d=>ids.includes(d))&&b.when.every(r=>rule2(r,c))))}
+
 /* ---- 묻는 문항 고르기 ---- */
 const sens=(d,q)=>(q.c||d.c)==="s";
 /* 혜택 규칙이 쓰는 문항 키(D번호.문항번호) */
@@ -140,6 +223,7 @@ function plan(){
  const own=stage().sections.filter(id=>id>=21&&id<=28).map(id=>D.find(d=>d.id===id));
  own.forEach(d=>d.q.forEach((_,i)=>add(d,i,d.t)));
  const D30=D.find(d=>d.id===30);D30.q.forEach((_,i)=>add(D30,i,D30.t));
+ [FAM,CARE].forEach(d=>d.q.forEach((_,i)=>add(d,i,d.t)));
  RULEKEYS.forEach(k=>{const [a,b]=k.slice(1).split(".").map(Number),d=D.find(x=>x.id===a);
   if(d&&stage().sections.includes(a)&&d.q[b-1])add(d,b-1,"혜택을 고르는 데 쓰는 질문")});
  return out}
@@ -176,18 +260,19 @@ function todo(bs,c){
  if(c.age===null)return ["태어난 해부터 골라 주세요. 고르면 바로 결과가 나와요."];
  const main=bs.filter(b=>b.id!=="benefit_finder"),L=[];
  if(main[0]){L.push(`맨 위 '${main[0].name}' 공식 안내를 눌러 읽어 보기`);L.push(`궁금하면 ${main[0].ask}에 물어보기`)}
- if(A["D30.2"]==="잘 모르겠음")L.push("우리 집 소득 구간은 복지로 모의계산으로 알아보기");
+ if(A["D30.2"]==="잘 모르겠음"||A["DF.2"]==="잘 모르겠음")L.push("우리 집 소득 구간은 복지로 모의계산으로 알아보기");
  else L.push("정부24 혜택알리미로 빠진 것이 없는지 한 번 더 찾아보기");
  return L.slice(0,3)}
 let prevIds=null;
 function resHtml(){
- const c=ctx(),bs=c.age===null?[]:benefits(),P=plan(),dn=P.filter(x=>isDone(x.k)).length+(A["D1.1"]?1:0),tt=P.length+1;
+ const c=ctx(),bs=c.age===null?[]:allBenefits(),P=plan(),dn=P.filter(x=>isDone(x.k)).length+(A["D1.1"]?1:0),tt=P.length+1;
  const ids=bs.map(b=>b.id),fresh=prevIds?ids.filter(x=>!prevIds.includes(x)):[];prevIds=ids;
  return {bs,dn,tt,html:`<h2>📋 내 결과</h2>
  <div class="head"><span class="stg">${sid?esc(stLabel(stage())):"시기: 아직"}</span><span class="age">${c.age!==null?`${c.age}세 (올해 기준)`:"나이: 아직"}</span><span class="mut">답 ${dn}/${tt}</span></div>
  <h3>확인해 볼 혜택 ${bs.length}개</h3>
- <p class="hint"><b>확인해 볼 후보 — 받을 수 있는지는 공식 누리집·주민센터에서 확인</b>하세요. 이 화면은 받을 수 있는지 정하지 않습니다.</p>
- ${bs.length?bs.map(b=>`<div class="ben${fresh.includes(b.id)?" new flash":""}"><b>${fresh.includes(b.id)?"🆕 ":""}${esc(b.name)}</b><span class="hint">${esc(b.who)}</span>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">🔗 ${esc(b.urlLabel||b.url)}</a>`:""}${b.ask?`<span class="hint">문의: ${esc(b.ask)}</span>`:""}</div>`).join(""):`<p class="hint">${c.age===null?"태어난 해를 고르면 여기에 나와요.":"지금 답으로는 고른 것이 없어요. 더 답해 보세요."}</p>`}
+ <p class="hint"><b>확인해 볼 후보 — 받을 수 있는지 판정 아님.</b> 받을 수 있는지는 공식 누리집·주민센터에서 확인하세요.</p>
+ ${pctText()?`<div class="pct">${pctText()}<div class="hint">소득인정액은 소득+재산 환산이라 실제와 다를 수 있어요. 받을 수 있는지는 주민센터·복지로에서 확인.</div><div class="hint">${esc(MED_SRC)}</div></div>`:""}
+ ${bs.length?`<div class="chips">${AREAS.map(([a,e])=>{const n=bs.filter(b=>b.area===a).length;return `<span class="chip${n?"":" zero"}">${e} ${a} ${n}</span>`}).join("")}</div>`+AREAS.map(([a,e])=>{const g=bs.filter(b=>b.area===a);return g.length?`<h4 class="grp">${e} ${a} (${g.length})</h4>`+g.map(b=>`<div class="ben${fresh.includes(b.id)?" new flash":""}"><b>${fresh.includes(b.id)?"🆕 ":""}${esc(b.name)}</b><span class="hint">${esc(b.who)}</span>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">🔗 ${esc(b.urlLabel||b.url)}</a>`:""}${b.ask?`<span class="hint">문의: ${esc(b.ask)}</span>`:""}</div>`).join(""):""}).join(""):`<p class="hint">${c.age===null?"태어난 해를 고르면 여기에 나와요.":"지금 답으로는 고른 것이 없어요. 더 답해 보세요."}</p>`}
  <h3>다음 할 일</h3><ol class="todo">${todo(bs,c).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`}}
 function paintRes(flash){
  const r=resHtml(),box=document.getElementById("res");box.innerHTML=r.html;
@@ -200,8 +285,8 @@ function ok(t){const o=document.getElementById("ok");o.textContent=t}
 function render(){
  const P=plan();let grp="";
  app.innerHTML=`<div class="bar"><a href="#res" id="ba"><span class="n" id="bn">0</span><span>확인해 볼 혜택<br><span class="s" id="bs"></span></span><span>결과 ↓</span></a><div class="prog"><i id="bp"></i></div><div class="ok" id="ok" aria-live="polite"></div></div>
- <div class="intro"><h1>나 혼자 해보는 질문지</h1><div>누르면 바로 아래 <b>내 결과</b>가 바뀝니다. 고른 칸에는 <b>✓ 표시와 초록 테두리</b>가 생겨요.</div><div class="hint" style="color:inherit">답은 이 휴대폰에만 저장되고, 이 페이지는 답을 어디로도 보내지 않아요. 글로 적는 칸은 없어요 — 이름·연락처·병명은 적지 마세요.</div></div>
- ${DEMO?'<div class="demo">예시 화면입니다 — 73세 ⑦ 활동기 노인(가상 인물). 이 예시는 저장되지 않아요.</div>':""}
+ <div class="intro"><h1>나 혼자 해보는 질문지</h1><div>누르면 바로 아래 <b>내 결과</b>가 바뀝니다. 고른 칸에는 <b>✓ 표시와 초록 테두리</b>가 생겨요.</div><div class="priv">🔒 이 답은 이 기기 안에만 저장돼요. 어디로도 보내지 않아요.</div><div class="hint" style="color:inherit">가족 소득·재산은 구간만 고르고, 글로 적는 칸은 없어요 — 이름·연락처·병명은 적지 마세요.</div></div>
+ ${DEMO?`<div class="demo">예시 화면입니다 — ${DEMO==="2"?"35세 ④ 신혼·영유아 부모, 4명 가구":"73세 ⑦ 활동기 노인, 3명 가구"}(가상 인물). 이 예시는 저장되지 않아요.</div>`:""}
  <div class="main"><div id="qs" style="display:grid;gap:16px;min-width:0">${yearCard()}${stageCard()}
  ${P.map((it,j)=>{const g=it.grp!==grp?`<div class="sec">▸ ${esc(it.grp)}</div>`:"";grp=it.grp;return g+qHtml(it,j+3)}).join("")}
  <button type="button" class="small" id="reset">처음부터 다시</button></div>
@@ -235,10 +320,16 @@ function tap(b){
  paintRes(true)}
 
 /* ---- 시작 ---- */
-if(DEMO){const y=NOW-73;
- A={"D1.1":String(y),_sid:7,"D1.2":"여","D1.3":"사별","D1.4":"혼자 삶","D1.5":"1명","D1.6":"면","D1.7":"단독주택","D1.8":"초등학교","D1.9":"안 했음(그만둠)","D1.17":"2","D1.18":"3",
-  "D30.2":"잘 모르겠음","D30.3":["1인 가구"],"D30.4":["해당 없음"],"D30.5":"해당 없음","D30.6":"해당 없음",
-  "D4.1":["계단·문턱"],"D5.2":["휴대폰 쓰기"],"D8.5":["교통 할인"],"D14.2":["국민연금"]}}
+if(DEMO==="2"){A={"D1.1":String(NOW-35),_sid:4,"D1.2":"남","D1.3":"배우자 있음(동거 포함)","D1.4":"부부와 자녀","D1.5":"4명","D1.6":"동(시내)","D1.7":"아파트","D1.8":"대학교(4년제 이상)","D1.9":"했음","D1.10":"상용(고용 계약 1년 이상)","D1.12":"하루 종일(전일제)","D1.17":"3","D1.18":"3",
+  "D24.1":"2명","D24.2":"0~1세","D24.14":["아동수당"],"D30.3":["최근 출산·입양"],"D30.4":["근로자·직장인"],"D30.5":"해당 없음","D30.6":"해당 없음",
+  "DF.1":"4명","DF.2":"300~400만원","DF.3":"1억~2억 4천만원 미만","DF.4":"5천만~1억원","DF.5":"있음 (1천만원 이상)","DF.6":"전세","DF.7":"5~10만원","DF.8":["없음"],
+  "DC.1":["아이 (12세 이하)"],"DC.2":"없음","DC.3":"없음","DC.4":["19세 미만 자녀 2명 이상"]}}
+else if(DEMO){const y=NOW-73;
+ A={"D1.1":String(y),_sid:7,"D1.2":"여","D1.3":"배우자 있음(동거 포함)","D1.4":"부부와 자녀","D1.5":"3명","D1.6":"면","D1.7":"단독주택","D1.8":"초등학교","D1.9":"안 했음(그만둠)","D1.17":"2","D1.18":"3",
+  "D30.3":["해당 없음"],"D30.4":["해당 없음"],"D30.5":"해당 없음","D30.6":"해당 없음",
+  "D4.1":["계단·문턱"],"D5.2":["휴대폰 쓰기"],"D8.5":["교통 할인"],"D14.2":["국민연금"],
+  "DF.1":"3명","DF.2":"100~200만원","DF.3":"1억~2억 4천만원 미만","DF.4":"없음","DF.5":"있음 (1천만원 미만)","DF.6":"자기 집","DF.7":"5만원 미만","DF.8":["없음"],
+  "DC.1":["어르신","오래 아픈 가족"],"DC.2":"없음","DC.3":"없음","DC.4":["해당 없음"]}}
 else A=load();
 sid=A._sid||null;
 if(sid&&ageOf()!==null&&!fits(ageOf()).some(s=>s.id===sid))sid=suggest(ageOf());
