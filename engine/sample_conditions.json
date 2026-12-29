@@ -1,0 +1,16 @@
+{
+  "_note": "예시 데이터 — 실제 API 아님",
+  "rows": [
+  { "serviceId": "svc_male_low_income_worker", "JA0101": "Y", "JA0201": "Y", "JA0326": "Y" },
+  { "serviceId": "svc_female_student", "JA0102": "Y", "JA0203": "Y", "JA0320": "Y" },
+  { "serviceId": "svc_pregnant_single", "JA0302": "Y", "JA0404": "Y", "JA0326": "Y" },
+  { "serviceId": "svc_farmer_business", "JA0204": "Y", "JA0313": "Y", "JA1102": "Y", "JA2202": "Y" },
+  { "serviceId": "svc_disabled_veteran", "JA0202": "Y", "JA0328": "Y", "JA0329": "Y" },
+  { "serviceId": "svc_founder_manufacturing", "JA0412": "Y", "JA0327": "Y", "JA1101": "Y", "JA1202": "Y" },
+  { "serviceId": "svc_multicultural", "JA0201": "Y", "JA0401": "Y" },
+  { "serviceId": "svc_unrestricted", "_note": "조건 묶음이 표시되지 않은 예시" },
+  { "serviceId": "svc_age_40_60", "JA0110": 40, "JA0111": 60, "JA0205": "Y" },
+  { "serviceId": "svc_male_income_only", "JA0101": "Y", "JA0205": "Y" },
+  { "serviceId": "svc_no_match_example", "JA0102": "Y", "JA1103": "Y" }
+  ]
+}
