@@ -1,0 +1,221 @@
+{
+  "schema_version": "T64-v1",
+  "checked_date": "2026-12-29",
+  "scope_note": "데이터 카탈로그이며 자격·법률 판단이 아니다. 모든 안내는 확인해 볼 후보와 확인할 질문이다.",
+  "answer_field_map": {
+    "care_parent": { "source": "question.html", "variable": "care_parent", "meaning": "부모님(배우자 부모님 포함)을 돌보거나 챙기는 정도" },
+    "main_carer": { "source": "question.html", "variable": "main_carer", "meaning": "가족 돌봄의 주 담당자" },
+    "family_help": { "source": "question.html", "variable": "family_help", "meaning": "자녀와 주고받는 도움" },
+    "family_worry": { "source": "question.html", "variable": "family_worry", "meaning": "가족 일로 마음 쓰이는 항목" },
+    "DC.1": { "source": "me.html", "section": "CARE", "meaning": "돌봄이 필요한 가족(장애가 있는 가족 포함)" },
+    "DC.2": { "source": "me.html", "section": "CARE", "meaning": "장기요양등급 여부" },
+    "DC.3": { "source": "me.html", "section": "CARE", "meaning": "가족 중 장애인 등록 여부" },
+    "DC.4": { "source": "me.html", "section": "CARE", "meaning": "가족·돌봄 상황" }
+  },
+  "aspirations": {
+    "applies_to": "all_personas",
+    "goal_options": ["진학·대학원", "자격증", "이직·승진", "부업·창업", "결혼·가족", "내 집", "저축·투자 공부", "건강·운동", "배움·AI 활용", "봉사·관계"],
+    "time_horizon_options": ["1년", "3년", "10년"],
+    "blocker_options": ["시간", "돈", "정보", "용기", "사람"],
+    "challenge_style_options": ["안정형", "조금씩", "도전형"],
+    "available_hours_options": ["주 1시간 미만", "주 1~3시간", "주 4~7시간", "주 8시간 이상"],
+    "preferred_help_options": ["알림", "체크리스트", "사람 연결", "공부 계획"],
+    "questions": [
+      { "id": "goal", "type": "many", "text": "앞으로 이루고 싶은 목표를 모두 골라 주세요.", "options": ["진학·대학원", "자격증", "이직·승진", "부업·창업", "결혼·가족", "내 집", "저축·투자 공부", "건강·운동", "배움·AI 활용", "봉사·관계"] },
+      { "id": "horizon", "type": "one", "text": "그 목표를 어느 기간 안에 먼저 움직이고 싶나요?", "options": ["1년", "3년", "10년"] },
+      { "id": "blocker", "type": "many", "text": "지금 목표를 막는 요인은 무엇인가요?", "options": ["시간", "돈", "정보", "용기", "사람"] },
+      { "id": "challenge_style", "type": "one", "text": "도전할 때 어떤 방식이 편한가요?", "options": ["안정형", "조금씩", "도전형"] },
+      { "id": "hours", "type": "one", "text": "목표를 위해 매주 쓸 수 있는 시간은 어느 정도인가요?", "options": ["주 1시간 미만", "주 1~3시간", "주 4~7시간", "주 8시간 이상"] },
+      { "id": "help", "type": "many", "text": "어떤 도움을 받으면 계속하기 쉬울까요?", "options": ["알림", "체크리스트", "사람 연결", "공부 계획"] }
+    ]
+  },
+  "match_rule_sketch": {
+    "name": "explainable_need_ranking",
+    "inputs": ["persona_fit", "aspirations.goal", "aspirations.blocker", "aspirations.challenge_style"],
+    "ranking": "persona fit first, then goal overlap, blocker match, challenge-style match; ties preserve catalog order",
+    "score_note": "수치 점수는 자격 판정이 아니며 후보 정렬용 내부 점수다.",
+    "recommendation_shape": { "need_id": "catalog key", "why_recommended": "[왜 추천했나] {persona}의 목표 {goal}과 막힘 {blocker}, 도전 방식 {challenge_style}에 맞아 확인해 볼 것." },
+    "safety": "모든 추천은 확인해 볼 후보이며 자격·법률·금융 판단이 아니다. 입력 답변에서 사용한 값만 why_recommended에 넣는다."
+  },
+  "needs_catalog": {
+    "meeting_public": { "id": "meeting_public", "category": "결혼·만남", "title": "공공 결혼·만남 지원 여부", "what_to_check": "거주지 가족센터·지자체에 현재 이용 가능한 만남·관계 프로그램이 있는지 확인해 볼 것. [미확인] 전국 공통 프로그램으로 단정하지 않음.", "url": "[미확인]", "source_status": "unverified", "contact": "거주지 가족센터 또는 시·군·구 가족정책 담당", "checked_date": "2026-12-29", "goals": ["결혼·가족", "봉사·관계"], "blockers": ["정보", "사람", "용기"], "challenge_styles": ["안정형", "조금씩"] },
+    "housing_application": { "id": "housing_application", "category": "집·청약", "title": "청약 자격·통장·공고 확인", "what_to_check": "청약통장 가입내역, 주택소유·세대 조건, 모집공고의 자격과 일정을 청약Home에서 확인해 볼 것.", "url": "https://static.applyhome.co.kr/", "source_status": "verified_page", "contact": "청약Home 고객센터", "checked_date": "2026-12-29", "goals": ["내 집", "결혼·가족"], "blockers": ["돈", "정보", "시간"], "challenge_styles": ["안정형", "조금씩", "도전형"] },
+    "housing_support": { "id": "housing_support", "category": "집·청약", "title": "정부 주거서비스 찾기", "what_to_check": "정부24에서 주거·전입·임대 관련 서비스를 검색하고, 신청 전 공고의 나이·소득·거주 조건을 확인해 볼 것.", "url": "https://www.gov.kr/", "source_status": "verified_page", "contact": "정부민원안내 110", "checked_date": "2026-12-29", "goals": ["내 집", "결혼·가족"], "blockers": ["돈", "정보", "시간"], "challenge_styles": ["안정형", "조금씩", "도전형"] },
+    "saving_debt": { "id": "saving_debt", "category": "저축·자산", "title": "저축·부채·신용 점검", "what_to_check": "저축 목표, 고정지출, 부채 상환 순서와 금융 상담 경로를 서민금융콜센터 1397에서 확인해 볼 것.", "url": "https://www.kinfa.or.kr/counselingSupport/microfinanceCallCenter1397.do", "source_status": "verified_page", "contact": "서민금융콜센터 1397", "checked_date": "2026-12-29", "goals": ["저축·투자 공부", "내 집", "결혼·가족", "부업·창업"], "blockers": ["돈", "정보", "시간"], "challenge_styles": ["안정형", "조금씩"] },
+    "side_income": { "id": "side_income", "category": "부업·소득", "title": "부업·추가소득 점검", "what_to_check": "고용24에서 가능한 일·훈련을 확인하고, 직장 규정(겸직·영리업무 제한)을 먼저 확인한 뒤 소득·시간·신고 의무를 확인해 볼 것.", "url": "https://www.work24.go.kr/", "source_status": "verified_page", "contact": "고용24 고객센터 또는 재직기관 인사 담당", "checked_date": "2026-12-29", "goals": ["부업·창업", "저축·투자 공부", "이직·승진"], "blockers": ["시간", "정보", "돈", "용기"], "challenge_styles": ["조금씩", "도전형"] },
+    "insurance_lookup": { "id": "insurance_lookup", "category": "보험·보험금", "title": "가입 보험·숨은 보험금 조회", "what_to_check": "보험 상품을 추천받지 말고, 생명보험협회의 내보험찾아줌에서 본인 가입내역과 숨은 보험금 조회 경로를 확인해 볼 것.", "url": "https://www.klia.or.kr/", "source_status": "verified_page", "contact": "생명보험협회 소비자포털", "checked_date": "2026-12-29", "goals": ["건강·운동", "저축·투자 공부", "결혼·가족"], "blockers": ["정보", "시간", "용기"], "challenge_styles": ["안정형", "조금씩"] },
+    "insurance_claim": { "id": "insurance_claim", "category": "보험·보험금", "title": "실손보험 청구 절차", "what_to_check": "실손24에서 전산청구 가능 병원인지, 필요한 영수증·처방전·진단서 등 추가서류가 무엇인지 확인해 볼 것.", "url": "https://www.silson24.or.kr/claim/web/system/systemIntro", "source_status": "verified_page", "contact": "실손24 콜센터", "checked_date": "2026-12-29", "goals": ["건강·운동", "저축·투자 공부", "결혼·가족"], "blockers": ["정보", "시간", "용기"], "challenge_styles": ["안정형", "조금씩"] },
+    "medical_cost": { "id": "medical_cost", "category": "병원·진단서·의료비", "title": "건강검진·의료비 지원 확인", "what_to_check": "국민건강보험공단에서 검진 대상과 본인부담·의료비 지원 안내를 확인하고, 진단서가 필요한지는 해당 기관에 먼저 확인해 볼 것.", "url": "https://www.nhis.or.kr/", "source_status": "verified_page", "contact": "국민건강보험공단 고객센터", "checked_date": "2026-12-29", "goals": ["건강·운동", "결혼·가족"], "blockers": ["돈", "정보", "시간"], "challenge_styles": ["안정형", "조금씩"] },
+    "care_support": { "id": "care_support", "category": "돌봄", "title": "돌봄·장기요양·가족돌봄 상담", "what_to_check": "돌봄 필요 정도와 가족의 부담을 정리해 보건복지상담센터에서 장기요양·돌봄 서비스를 확인해 볼 것.", "url": "https://www.129.go.kr/index.do", "source_status": "verified_page", "contact": "보건복지상담센터 129", "checked_date": "2026-12-29", "goals": ["봉사·관계", "건강·운동", "결혼·가족"], "blockers": ["시간", "정보", "사람", "돈"], "challenge_styles": ["안정형", "조금씩"] },
+    "fraud_spending": { "id": "fraud_spending", "category": "사기·과소비 예방", "title": "금융사기·과소비 예방 상담", "what_to_check": "의심스러운 금융 권유와 지출 문제의 확인·상담 경로를 서민금융콜센터 1397에서 확인해 볼 것.", "url": "https://www.kinfa.or.kr/counselingSupport/microfinanceCallCenter1397.do", "source_status": "verified_page", "contact": "서민금융콜센터 1397", "checked_date": "2026-12-29", "goals": ["저축·투자 공부", "내 집", "건강·운동"], "blockers": ["정보", "용기", "돈"], "challenge_styles": ["안정형", "조금씩"] },
+    "job_support": { "id": "job_support", "category": "일자리", "title": "구직·직업훈련 확인", "what_to_check": "고용24에서 구직신청, 채용정보, 직업훈련과 중장년·청년 취업지원 프로그램을 확인해 볼 것.", "url": "https://www.work24.go.kr/", "source_status": "verified_page", "contact": "고용24 고객센터", "checked_date": "2026-12-29", "goals": ["이직·승진", "진학·대학원", "자격증", "부업·창업"], "blockers": ["정보", "시간", "용기", "사람"], "challenge_styles": ["조금씩", "도전형"] },
+    "digital_help": { "id": "digital_help", "category": "디지털", "title": "공공서비스 디지털 이용 도움", "what_to_check": "정부24의 서비스 검색·신청 절차를 확인하고, 혼자 하기 어려우면 110 또는 주민센터의 도움을 확인해 볼 것.", "url": "https://www.gov.kr/", "source_status": "verified_page", "contact": "정부민원안내 110", "checked_date": "2026-12-29", "goals": ["배움·AI 활용", "진학·대학원", "자격증", "봉사·관계"], "blockers": ["정보", "시간", "용기"], "challenge_styles": ["조금씩", "안정형"] },
+    "pension": { "id": "pension", "category": "저축·자산", "title": "연금·노후준비 확인", "what_to_check": "국민연금공단에서 가입기간·연금청구·노후준비 진단 경로를 확인해 볼 것.", "url": "https://www.nps.or.kr/", "source_status": "verified_page", "contact": "국민연금공단 고객센터", "checked_date": "2026-12-29", "goals": ["저축·투자 공부", "건강·운동", "내 집"], "blockers": ["정보", "시간", "돈"], "challenge_styles": ["안정형", "조금씩"] },
+    "naeil_baeum": { "id": "naeil_baeum", "category": "일자리", "title": "국민내일배움카드·직업훈련 확인", "what_to_check": "고용24에서 국민내일배움카드 지원자격과 제외 대상(공식 페이지의 연령·소득 조건 포함)을 확인한 뒤 원하는 훈련과 본인부담을 확인해 볼 것.", "url": "https://m.work24.go.kr/hr/h/a/1100/selectIssuGudn.do", "source_status": "verified_page", "contact": "고용24 또는 고용센터", "checked_date": "2026-12-29", "goals": ["진학·대학원", "자격증", "이직·승진", "부업·창업", "배움·AI 활용"], "blockers": ["돈", "시간", "정보"], "challenge_styles": ["조금씩", "도전형"] },
+    "lifelong_voucher": { "id": "lifelong_voucher", "category": "저축·자산", "title": "평생교육이용권 확인", "what_to_check": "평생교육이용권 유형별 지원 대상·연령·주소지 공고와 신청 기간을 공식 FAQ에서 확인해 볼 것.", "url": "https://www.lllcard.kr/", "source_status": "verified_page", "contact": "평생교육이용권 상담센터", "checked_date": "2026-12-29", "goals": ["진학·대학원", "자격증", "배움·AI 활용"], "blockers": ["돈", "정보", "시간"], "challenge_styles": ["안정형", "조금씩"] },
+    "kmooc_learning": { "id": "kmooc_learning", "category": "디지털", "title": "K-MOOC 온라인 학습 확인", "what_to_check": "K-MOOC에서 강좌와 수강 조건·일정을 확인하고, 주당 가능 시간에 맞는 학습 계획을 세워 볼 것.", "url": "https://www.kmooc.kr/intro/system", "source_status": "verified_page", "contact": "K-MOOC 안내센터", "checked_date": "2026-12-29", "goals": ["진학·대학원", "자격증", "배움·AI 활용"], "blockers": ["시간", "정보", "돈"], "challenge_styles": ["조금씩", "안정형", "도전형"] }
+  },
+  "personas": [
+    { "id": "teen", "name": "청소년", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 6 }, { "field": "age", "op": "lte", "value": 18 }], "any": [] }, "questions": [
+      { "id": "school", "type": "one", "text": "지금 학교생활에서 가장 확인하고 싶은 것은 무엇인가요?", "options": ["수업·성적", "진로·직업", "친구 관계", "생활 리듬"] },
+      { "id": "career", "type": "many", "text": "진로를 알아볼 때 어떤 정보가 필요하나요?", "options": ["직업 내용", "필요한 공부", "대학·훈련 경로", "취업 전망"] },
+      { "id": "money", "type": "one", "text": "용돈과 지출을 어떻게 관리하나요?", "options": ["기록함", "대략 알고 있음", "관리하기 어려움", "용돈이 거의 없음"] },
+      { "id": "digital", "type": "one", "text": "공공서비스를 찾을 때 가장 어려운 점은 무엇인가요?", "options": ["검색", "로그인·인증", "신청서 작성", "도움받을 곳 찾기"] },
+      { "id": "safety", "type": "many", "text": "온라인에서 걱정되는 상황이 있나요?", "options": ["과도한 결제", "사기성 연락", "개인정보 노출", "특별히 없음"] },
+      { "id": "health", "type": "one", "text": "건강검진이나 병원비 정보를 확인할 사람이 있나요?", "options": ["보호자와 확인", "필요할 때 물어봄", "혼자 확인", "잘 모르겠음"] },
+      { "id": "support", "type": "one", "text": "상담이나 도움을 받고 싶을 때 편한 방법은 무엇인가요?", "options": ["학교 상담", "전화 상담", "온라인 안내", "가족과 상의"] },
+      { "id": "next", "type": "many", "text": "다음 한 달에 확인해 보고 싶은 것은 무엇인가요?", "options": ["진로", "돈 관리", "디지털 사용", "건강·안전"] }
+    ], "needs": [{ "category": "일자리", "items": ["job_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "college", "name": "대학생", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 18 }, { "field": "age", "op": "lte", "value": 29 }, { "field": "person_cond", "op": "in", "value": ["대학생·대학원생"] }], "any": [] }, "questions": [
+      { "id": "study", "type": "one", "text": "학교와 생활에서 지금 가장 필요한 지원은 무엇인가요?", "options": ["학비", "주거", "학습", "상담"] },
+      { "id": "housing", "type": "one", "text": "현재 주거 형태는 어떤가요?", "options": ["가족과 거주", "기숙사", "자취", "친구와 거주"] },
+      { "id": "rent", "type": "one", "text": "주거비를 낼 때 가장 부담되는 부분은 무엇인가요?", "options": ["보증금", "월세", "관리비", "교통비"] },
+      { "id": "income", "type": "many", "text": "학업 중 소득이 필요한 이유는 무엇인가요?", "options": ["생활비", "학비", "저축", "경험·경력"] },
+      { "id": "work", "type": "one", "text": "일이나 훈련을 병행할 수 있는 시간은 어느 정도인가요?", "options": ["주 5일", "주 2~3일", "주말", "현재 어려움"] },
+      { "id": "debt", "type": "one", "text": "학비·대출·카드 지출을 얼마나 파악하고 있나요?", "options": ["정확히 파악", "대략 파악", "일부만 파악", "잘 모름"] },
+      { "id": "insurance", "type": "one", "text": "본인 보험 가입내역을 확인해 본 적이 있나요?", "options": ["최근 확인", "예전에 확인", "가족이 관리", "확인한 적 없음"] },
+      { "id": "digital", "type": "one", "text": "온라인 신청에서 막히는 단계는 무엇인가요?", "options": ["본인인증", "서류 준비", "조건 확인", "신청 후 조회"] }
+    ], "needs": [{ "category": "집·청약", "items": ["housing_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "보험·보험금", "items": ["insurance_lookup"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "early_youth", "name": "사회초년 청년", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 18 }, { "field": "age", "op": "lte", "value": 34 }], "any": [{ "field": "work_now", "op": "eq", "value": "했음" }, { "field": "work_now", "op": "eq", "value": "안 했음(그만둠)" }] }, "questions": [
+      { "id": "job", "type": "one", "text": "지금 일에서 가장 먼저 확인하고 싶은 것은 무엇인가요?", "options": ["채용·이직", "훈련", "근무조건", "소득 안정"] },
+      { "id": "housing", "type": "one", "text": "독립 주거를 준비하며 가장 막히는 부분은 무엇인가요?", "options": ["보증금", "월세", "청약", "지역 선택"] },
+      { "id": "saving", "type": "one", "text": "매달 돈이 남지 않는 가장 큰 이유는 무엇인가요?", "options": ["고정지출", "생활비", "부채 상환", "불규칙 지출"] },
+      { "id": "side", "type": "one", "text": "추가소득을 알아보는 목적은 무엇인가요?", "options": ["저축", "부채 상환", "생활비", "경험"] },
+      { "id": "rule", "type": "one", "text": "부업 전 직장 규정을 확인할 준비가 되어 있나요?", "options": ["확인함", "확인할 예정", "규정을 모름", "부업 계획 없음"] },
+      { "id": "insurance", "type": "one", "text": "보험 가입내역과 납입액을 알고 있나요?", "options": ["모두 알고 있음", "일부만 앎", "가족이 관리", "모름"] },
+      { "id": "health", "type": "one", "text": "진료비나 서류를 청구할 때 필요한 도움은 무엇인가요?", "options": ["청구 절차", "서류 확인", "병원비 지원", "도움 필요 없음"] },
+      { "id": "fraud", "type": "many", "text": "금융 생활에서 줄이고 싶은 위험은 무엇인가요?", "options": ["충동결제", "사기 연락", "고금리 부채", "불필요한 구독"] }
+    ], "needs": [{ "category": "집·청약", "items": ["housing_application", "housing_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "부업·소득", "items": ["side_income"] }, { "category": "보험·보험금", "items": ["insurance_lookup"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "single_30s", "name": "30대 1인가구", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 30 }, { "field": "age", "op": "lte", "value": 39 }, { "field": "household_type", "op": "eq", "value": "혼자 삶" }], "any": [] }, "questions": [
+      { "id": "relationship", "type": "one", "text": "관계와 미래 계획에서 확인하고 싶은 것은 무엇인가요?", "options": ["만남 기회", "결혼 준비", "친구·공동체", "현재는 혼자 지내기"] },
+      { "id": "home", "type": "one", "text": "집을 준비할 때 가장 필요한 정보는 무엇인가요?", "options": ["청약", "월세", "전세", "지역 정보"] },
+      { "id": "budget", "type": "one", "text": "저축 계획이 어려운 이유는 무엇인가요?", "options": ["소득 부족", "주거비", "생활비", "목표가 없음"] },
+      { "id": "side", "type": "one", "text": "부업을 생각한다면 먼저 확인할 것은 무엇인가요?", "options": ["시간", "직장 규정", "세금·신고", "아직 계획 없음"] },
+      { "id": "insurance", "type": "one", "text": "보험을 점검할 때 필요한 것은 무엇인가요?", "options": ["가입내역 조회", "보장내용 확인", "숨은 보험금 조회", "아직 모름"] },
+      { "id": "medical", "type": "one", "text": "병원비가 생기면 어떤 정보를 먼저 확인하나요?", "options": ["건강보험", "실손 청구", "진단서 필요 여부", "모두 어려움"] },
+      { "id": "safety", "type": "many", "text": "혼자 살며 대비하고 싶은 상황은 무엇인가요?", "options": ["갑작스러운 병원비", "사기·피싱", "주거 계약", "응급 연락"] },
+      { "id": "digital", "type": "one", "text": "온라인 공공서비스 이용에서 필요한 도움은 무엇인가요?", "options": ["검색", "인증", "서류", "상담 연결"] }
+    ], "needs": [{ "category": "결혼·만남", "items": ["meeting_public"] }, { "category": "집·청약", "items": ["housing_application", "housing_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "부업·소득", "items": ["side_income"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "single_40s_office", "name": "40대 미혼 직장인", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 40 }, { "field": "age", "op": "lte", "value": 49 }, { "field": "marital", "op": "eq", "value": "미혼" }, { "field": "work_now", "op": "eq", "value": "했음" }], "any": [] }, "questions": [
+      { "id": "meeting", "type": "one", "text": "결혼·만남을 알아볼 때 가장 필요한 도움은 무엇인가요?", "options": ["공공 프로그램 확인", "안전한 만남 정보", "상담", "현재는 계획 없음"] },
+      { "id": "housing", "type": "one", "text": "내 집 마련에서 가장 막히는 단계는 무엇인가요?", "options": ["청약 자격", "청약통장 관리", "보증금 마련", "공고 찾기"] },
+      { "id": "saving", "type": "one", "text": "저축이 잘 되지 않는 이유를 무엇으로 느끼나요?", "options": ["생활비", "주거비", "가족 지출", "소득 변동"] },
+      { "id": "side", "type": "one", "text": "부업을 시작하기 전에 확인할 것은 무엇인가요?", "options": ["직장 규정", "가능 시간", "소득·신고", "위험과 비용"] },
+      { "id": "insurance", "type": "one", "text": "부모님이 가입한 보험을 가족이 확인해야 할 때 무엇이 필요한가요?", "options": ["가입내역 조회", "보장내용 확인", "청구 서류", "본인 동의·위임 확인"] },
+      { "id": "medical", "type": "one", "text": "진단서가 필요한지 모를 때 어떤 확인이 먼저인가요?", "options": ["지원기관 문의", "병원 원무과 문의", "보험 청구 안내", "건강보험 안내"] },
+      { "id": "fraud", "type": "many", "text": "자산을 지킬 때 줄이고 싶은 위험은 무엇인가요?", "options": ["충동 소비", "고위험 권유", "피싱", "불필요한 보험료"] },
+      { "id": "digital", "type": "one", "text": "정부·보험 조회를 할 때 가장 어려운 것은 무엇인가요?", "options": ["본인인증", "가족 동의", "용어 이해", "결과 비교"] }
+    ], "needs": [{ "category": "결혼·만남", "items": ["meeting_public"] }, { "category": "집·청약", "items": ["housing_application"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "부업·소득", "items": ["side_income"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "newlywed", "name": "신혼부부", "trigger": { "all": [{ "field": "marital", "op": "eq", "value": "배우자 있음(동거 포함)" }, { "field": "age", "op": "gte", "value": 20 }, { "field": "age", "op": "lte", "value": 49 }], "any": [] }, "questions": [
+      { "id": "housing", "type": "one", "text": "신혼집에서 확인하고 싶은 것은 무엇인가요?", "options": ["청약", "전세·월세", "대출 상담", "이사·전입"] },
+      { "id": "family", "type": "one", "text": "앞으로 가족계획과 관련해 확인할 것은 무엇인가요?", "options": ["임신·출산 지원", "돌봄", "주거", "아직 정하지 않음"] },
+      { "id": "budget", "type": "one", "text": "부부가 함께 관리하고 싶은 돈은 무엇인가요?", "options": ["생활비", "저축", "부채", "보험료"] },
+      { "id": "insurance", "type": "many", "text": "부부 보험을 점검할 때 무엇을 확인하나요?", "options": ["가입내역", "보장내용", "보험금 청구", "납입기간"] },
+      { "id": "medical", "type": "one", "text": "출산·질병 관련 비용을 알아볼 때 어디부터 확인하나요?", "options": ["건강보험", "보건복지 상담", "보험사 청구", "병원 안내"] },
+      { "id": "work", "type": "one", "text": "부부의 일과 소득에서 필요한 지원은 무엇인가요?", "options": ["구직", "훈련", "육아와 일 병행", "부업"] },
+      { "id": "fraud", "type": "one", "text": "가계 지출에서 먼저 줄이고 싶은 것은 무엇인가요?", "options": ["구독·자동결제", "충동구매", "고금리 부채", "잘 모르겠음"] },
+      { "id": "digital", "type": "one", "text": "부부가 공공서비스를 신청할 때 필요한 도움은 무엇인가요?", "options": ["각자 본인인증", "서류 준비", "조건 비교", "상담 연결"] }
+    ], "needs": [{ "category": "집·청약", "items": ["housing_application", "housing_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "infant_parent", "name": "영유아 부모", "trigger": { "all": [{ "field": "household_type", "op": "in", "value": ["부부와 자녀", "나와 자녀(배우자 없이)"] }, { "field": "age", "op": "lte", "value": 49 }], "any": [] }, "questions": [
+      { "id": "childcare", "type": "one", "text": "아이 돌봄에서 가장 필요한 정보는 무엇인가요?", "options": ["시간제 돌봄", "어린이집·유치원", "긴급돌봄", "가족 도움"] },
+      { "id": "benefit", "type": "many", "text": "아이와 관련해 확인하고 싶은 지원은 무엇인가요?", "options": ["출산 지원", "양육 지원", "의료비", "보육료"] },
+      { "id": "housing", "type": "one", "text": "자녀가 생긴 뒤 집에서 달라진 걱정은 무엇인가요?", "options": ["공간", "월세·대출", "청약", "안전·시설"] },
+      { "id": "work", "type": "one", "text": "일과 돌봄을 병행할 때 필요한 것은 무엇인가요?", "options": ["근무 조정", "직업훈련", "구직", "부업"] },
+      { "id": "medical", "type": "one", "text": "아이 병원비와 서류에서 가장 어려운 것은 무엇인가요?", "options": ["지원 확인", "진단서 필요 여부", "보험 청구", "영수증 관리"] },
+      { "id": "insurance", "type": "one", "text": "가족 보험을 확인할 때 무엇부터 보나요?", "options": ["가입내역", "보장내용", "납입액", "청구방법"] },
+      { "id": "budget", "type": "one", "text": "양육비를 관리할 때 가장 필요한 도움은 무엇인가요?", "options": ["월별 기록", "지원금 일정", "고정비 줄이기", "부채 관리"] },
+      { "id": "digital", "type": "one", "text": "지원 신청에서 막히는 부분은 무엇인가요?", "options": ["가족관계 확인", "본인인증", "서류 발급", "신청 결과 확인"] }
+    ], "needs": [{ "category": "집·청약", "items": ["housing_application"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "single_parent", "name": "한부모", "trigger": { "all": [{ "field": "household_type", "op": "eq", "value": "나와 자녀(배우자 없이)" }], "any": [] }, "questions": [
+      { "id": "care", "type": "one", "text": "아이 돌봄 공백이 생길 때 가장 필요한 것은 무엇인가요?", "options": ["긴급돌봄", "방과 후 돌봄", "가족 지원", "지역기관 연결"] },
+      { "id": "income", "type": "one", "text": "소득을 안정시키기 위해 확인할 것은 무엇인가요?", "options": ["일자리", "훈련", "근무시간", "지원금"] },
+      { "id": "housing", "type": "one", "text": "주거에서 가장 걱정되는 부분은 무엇인가요?", "options": ["월세", "보증금", "이사", "안전"] },
+      { "id": "benefit", "type": "many", "text": "가족 상황에 맞춰 확인하고 싶은 지원은 무엇인가요?", "options": ["한부모 지원", "아동 지원", "주거 지원", "의료비 지원"] },
+      { "id": "medical", "type": "one", "text": "진료비·진단서 관련 도움은 무엇인가요?", "options": ["지원 대상 확인", "서류 확인", "보험금 청구", "병원 상담"] },
+      { "id": "insurance", "type": "one", "text": "아이와 본인의 보험을 어떻게 확인하고 있나요?", "options": ["직접 조회", "가족과 확인", "보험사 문의", "확인 못함"] },
+      { "id": "budget", "type": "one", "text": "가계에서 먼저 관리할 항목은 무엇인가요?", "options": ["식비", "교육비", "주거비", "부채"] },
+      { "id": "safety", "type": "one", "text": "온라인 신청을 할 때 필요한 지원은 무엇인가요?", "options": ["서류 발급", "본인인증", "상담", "신청 결과 확인"] }
+    ], "needs": [{ "category": "집·청약", "items": ["housing_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "midlife_dual_income", "name": "중년 맞벌이", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 35 }, { "field": "age", "op": "lte", "value": 64 }, { "field": "household_type", "op": "eq", "value": "부부와 자녀" }], "any": [{ "field": "work_now", "op": "eq", "value": "했음" }] }, "questions": [
+      { "id": "care_parent", "type": "one", "text": "부모님과 관련해 가장 필요한 확인은 무엇인가요?", "options": ["돌봄", "병원비", "보험", "연락·방문 일정"] },
+      { "id": "child", "type": "one", "text": "자녀와 관련해 확인할 지원은 무엇인가요?", "options": ["교육", "주거", "건강", "진로"] },
+      { "id": "budget", "type": "many", "text": "가계에서 함께 점검할 항목은 무엇인가요?", "options": ["보험료", "대출", "교육비", "노후저축"] },
+      { "id": "insurance", "type": "one", "text": "가족 보험을 점검할 때 필요한 것은 무엇인가요?", "options": ["전체 가입내역", "보장내용", "숨은 보험금", "청구 절차"] },
+      { "id": "medical", "type": "one", "text": "진단서와 의료비를 확인할 때 누구에게 먼저 물어보나요?", "options": ["병원", "지원기관", "보험 청구 안내", "건강보험공단"] },
+      { "id": "care", "type": "one", "text": "가족돌봄으로 줄어드는 시간은 무엇인가요?", "options": ["근무", "수면", "식사", "개인시간"] },
+      { "id": "work", "type": "one", "text": "중년 일자리에서 확인할 것은 무엇인가요?", "options": ["재취업", "직업훈련", "근무 조정", "은퇴 준비"] },
+      { "id": "fraud", "type": "one", "text": "가족 자산을 지키기 위해 확인할 것은 무엇인가요?", "options": ["피싱", "과소비", "보험 권유", "대출 권유"] }
+    ], "needs": [{ "category": "저축·자산", "items": ["saving_debt", "pension"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "retirement_prep", "name": "은퇴 준비", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 55 }, { "field": "age", "op": "lte", "value": 64 }], "any": [] }, "questions": [
+      { "id": "retire_when", "type": "one", "text": "일을 줄이거나 바꾸는 시기를 어떻게 생각하나요?", "options": ["1년 안", "2~3년", "4~5년", "아직 모름"] },
+      { "id": "pension", "type": "one", "text": "연금에서 확인하고 싶은 것은 무엇인가요?", "options": ["가입기간", "예상액", "청구 시기", "노후준비 진단"] },
+      { "id": "income", "type": "one", "text": "은퇴 뒤 소득을 위해 확인할 것은 무엇인가요?", "options": ["일자리", "훈련", "소규모 일", "지출 줄이기"] },
+      { "id": "health", "type": "one", "text": "건강과 의료비에서 필요한 준비는 무엇인가요?", "options": ["검진", "진단서 절차", "보험 청구", "돌봄 상담"] },
+      { "id": "insurance", "type": "many", "text": "보험을 정리할 때 확인할 것은 무엇인가요?", "options": ["가입내역", "보장내용", "납입기간", "숨은 보험금"] },
+      { "id": "home", "type": "one", "text": "집과 생활비에서 점검할 것은 무엇인가요?", "options": ["주거비", "대출", "청약", "수선비"] },
+      { "id": "care", "type": "one", "text": "부모님이나 배우자 돌봄을 어떻게 준비하나요?", "options": ["가족 분담", "지역 서비스", "장기요양", "아직 모름"] },
+      { "id": "fraud", "type": "one", "text": "은퇴자산을 지킬 때 가장 걱정되는 것은 무엇인가요?", "options": ["고수익 권유", "피싱", "충동소비", "보험 과다납입"] }
+    ], "needs": [{ "category": "저축·자산", "items": ["pension", "saving_debt"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "집·청약", "items": ["housing_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "active_senior", "name": "활동기 노인(65-74)", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 65 }, { "field": "age", "op": "lte", "value": 74 }], "any": [] }, "questions": [
+      { "id": "pension", "type": "one", "text": "연금에서 다시 확인하고 싶은 것은 무엇인가요?", "options": ["지급일", "지급액", "변경 신고", "가족이 대신 확인"] },
+      { "id": "work", "type": "one", "text": "현재 일이나 활동에서 필요한 것은 무엇인가요?", "options": ["일자리", "봉사", "교육", "쉬기"] },
+      { "id": "health", "type": "one", "text": "건강검진과 병원비에서 필요한 정보는 무엇인가요?", "options": ["검진 대상", "의료비 지원", "진단서", "보험 청구"] },
+      { "id": "insurance", "type": "one", "text": "예전에 가입한 보험을 확인할 때 무엇이 어려운가요?", "options": ["회사·상품 이름", "보장내용", "납입 여부", "청구 방법"] },
+      { "id": "spending", "type": "many", "text": "생활비가 새는 곳을 점검한다면 무엇인가요?", "options": ["자동결제", "통신비", "병원비", "권유받은 상품"] },
+      { "id": "care", "type": "one", "text": "돌봄을 준비할 때 먼저 확인할 것은 무엇인가요?", "options": ["혼자 생활", "가족 도움", "방문 서비스", "장기요양"] },
+      { "id": "digital", "type": "one", "text": "온라인 조회에서 가장 필요한 도움은 무엇인가요?", "options": ["큰 글씨", "본인인증", "결과 해석", "가족 도움"] },
+      { "id": "safety", "type": "one", "text": "사기성 연락을 받았을 때 어떻게 확인하나요?", "options": ["기관에 다시 전화", "가족에게 문의", "즉시 무시", "확인 방법을 모름"] }
+    ], "needs": [{ "category": "저축·자산", "items": ["pension", "saving_debt"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "elderly", "name": "고령 노인(75+)", "trigger": { "all": [{ "field": "age", "op": "gte", "value": 75 }], "any": [] }, "questions": [
+      { "id": "daily", "type": "one", "text": "하루생활에서 가장 도움이 필요한 일은 무엇인가요?", "options": ["식사", "이동", "병원", "돈 관리"] },
+      { "id": "spending", "type": "one", "text": "지출을 확인할 때 가장 어려운 점은 무엇인가요?", "options": ["자동결제", "현금 사용", "카드 사용", "가족과 확인"] },
+      { "id": "fraud", "type": "many", "text": "수상한 연락에서 걱정되는 것은 무엇인가요?", "options": ["돈 보내기", "개인정보", "보험 권유", "가짜 기관"] },
+      { "id": "insurance", "type": "one", "text": "부모님 보험을 가족이 확인할 때 가장 필요한 것은 무엇인가요?", "options": ["가입내역", "보장내용", "보험금 청구", "본인 동의 확인"] },
+      { "id": "medical", "type": "one", "text": "진단서가 지원에 필요한지 모를 때 먼저 어디에 확인하나요?", "options": ["지원기관", "병원 원무과", "건강보험공단", "보험 청구 안내"] },
+      { "id": "care", "type": "one", "text": "돌봄을 받을 때 가장 중요한 것은 무엇인가요?", "options": ["방문 도움", "식사", "병원 동행", "가족 연락"] },
+      { "id": "pension", "type": "one", "text": "연금과 수당을 확인할 때 필요한 도움은 무엇인가요?", "options": ["지급액", "신청 방법", "지급일", "가족 대리 확인"] },
+      { "id": "digital", "type": "one", "text": "온라인 서비스 이용에서 가장 필요한 지원은 무엇인가요?", "options": ["전화 안내", "가족 도움", "주민센터 도움", "직접 사용"] }
+    ], "needs": [{ "category": "저축·자산", "items": ["pension", "saving_debt"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "disabled_self", "name": "장애인 본인", "trigger": { "all": [{ "field": "person_cond", "op": "in", "value": ["장애인"] }], "any": [] }, "questions": [
+      { "id": "access", "type": "one", "text": "공공서비스를 이용할 때 가장 필요한 접근성은 무엇인가요?", "options": ["큰 글씨", "쉬운 말", "수어·문자", "전화 도움"] },
+      { "id": "income", "type": "one", "text": "소득과 일에서 확인할 것은 무엇인가요?", "options": ["일자리", "직업훈련", "근무 조정", "지원금"] },
+      { "id": "housing", "type": "one", "text": "주거에서 확인할 것은 무엇인가요?", "options": ["편의시설", "임대 지원", "수선", "이사"] },
+      { "id": "medical", "type": "one", "text": "병원·진단서·의료비에서 필요한 도움은 무엇인가요?", "options": ["진단서 절차", "의료비 지원", "검진", "보험 청구"] },
+      { "id": "insurance", "type": "one", "text": "보험을 확인할 때 필요한 방식은 무엇인가요?", "options": ["가입내역 조회", "보장내용 확인", "대리 도움", "청구 절차"] },
+      { "id": "care", "type": "one", "text": "돌봄 서비스에서 확인할 것은 무엇인가요?", "options": ["방문 돌봄", "이동 도움", "활동 지원", "가족 분담"] },
+      { "id": "money", "type": "one", "text": "돈을 관리할 때 필요한 보호는 무엇인가요?", "options": ["사기 예방", "자동결제 확인", "지출 기록", "대리 관리"] },
+      { "id": "digital", "type": "one", "text": "디지털 신청에서 필요한 지원은 무엇인가요?", "options": ["인증", "서류", "화면 읽기", "상담 연결"] }
+    ], "needs": [{ "category": "집·청약", "items": ["housing_support"] }, { "category": "저축·자산", "items": ["saving_debt"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "disabled_family", "name": "장애인 가족", "trigger": { "all": [{ "field": "DC.1", "op": "in", "value": ["장애가 있는 가족"] }], "any": [{ "field": "DC.3", "op": "eq", "value": "있음" }, { "field": "care_parent", "op": "in", "value": ["함께 살며 돌봄", "따로 살며 자주 챙김"] }, { "field": "main_carer", "op": "eq", "value": "본인" }, { "field": "family_help", "op": "in", "value": ["병원·차편 도움 받음", "휴대폰·서류 도움 받음"] }, { "field": "family_worry", "op": "in", "value": ["돈 문제", "배우자와의 일"] }] }, "data_note": "DC.1에서 장애가 있는 가족을 확인하고, DC.3 또는 실제 돌봄 응답이 함께 있을 때만 후보로 제시한다.", "questions": [
+      { "id": "care_time", "type": "one", "text": "가족 돌봄에 쓰는 시간이 어느 정도인가요?", "options": ["하루 종일", "매일 일부", "주 몇 회", "가끔"] },
+      { "id": "service", "type": "many", "text": "장애인 가족을 위해 확인할 지원은 무엇인가요?", "options": ["활동 지원", "돌봄", "이동", "주거"] },
+      { "id": "work", "type": "one", "text": "돌봄과 일을 병행하며 필요한 것은 무엇인가요?", "options": ["근무 조정", "휴가·휴직 확인", "대체 돌봄", "직업훈련"] },
+      { "id": "medical", "type": "one", "text": "병원비와 진단서에서 필요한 확인은 무엇인가요?", "options": ["지원기관 기준", "병원 서류", "보험 청구", "검진"] },
+      { "id": "insurance", "type": "one", "text": "가족 보험을 확인할 때 가장 어려운 것은 무엇인가요?", "options": ["가입내역", "보장 범위", "청구 방법", "대리 조회"] },
+      { "id": "budget", "type": "one", "text": "돌봄으로 생기는 비용을 어떻게 확인하나요?", "options": ["월별 기록", "지원금 확인", "보험금 확인", "아직 모름"] },
+      { "id": "safety", "type": "one", "text": "가족의 금융·개인정보 보호에서 확인할 것은 무엇인가요?", "options": ["대리 권한", "피싱 예방", "자동결제", "서류 보관"] },
+      { "id": "digital", "type": "one", "text": "온라인 신청에서 가족이 도울 때 먼저 확인할 것은 무엇인가요?", "options": ["본인 동의", "위임 절차", "서류 발급", "결과 확인"] }
+    ], "needs": [{ "category": "저축·자산", "items": ["saving_debt"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }, { "category": "디지털", "items": ["digital_help"] }] },
+    { "id": "family_caregiver", "name": "가족돌봄자", "trigger": { "all": [{ "field": "care_parent", "op": "in", "value": ["함께 살며 돌봄", "따로 살며 자주 챙김"] }], "any": [{ "field": "main_carer", "op": "eq", "value": "본인" }, { "field": "family_help", "op": "in", "value": ["병원·차편 도움 받음", "휴대폰·서류 도움 받음"] }, { "field": "family_worry", "op": "in", "value": ["돈 문제", "배우자와의 일"] }] }, "questions": [
+      { "id": "who", "type": "one", "text": "돌봄으로 가장 자주 하는 일은 무엇인가요?", "options": ["병원 동행", "식사·생활", "이동 도움", "서류·신청"] },
+      { "id": "time", "type": "one", "text": "돌봄 시간이 일상에 미치는 영향은 어떤가요?", "options": ["일을 줄임", "수면이 줄음", "지출이 늘음", "큰 변화 없음"] },
+      { "id": "care_service", "type": "one", "text": "공공 돌봄에서 확인하고 싶은 것은 무엇인가요?", "options": ["장기요양", "방문 서비스", "주간 보호", "상담 연결"] },
+      { "id": "medical", "type": "one", "text": "병원비와 진단서에서 가장 궁금한 것은 무엇인가요?", "options": ["필요 서류", "지원 여부", "보험 청구", "검진"] },
+      { "id": "insurance", "type": "one", "text": "돌봄 대상자의 보험을 확인할 때 필요한 것은 무엇인가요?", "options": ["가입내역", "보장내용", "숨은 보험금", "청구방법"] },
+      { "id": "work", "type": "one", "text": "돌봄과 일을 함께할 때 확인할 것은 무엇인가요?", "options": ["가족돌봄휴가·휴직", "근무 조정", "재취업", "직업훈련"] },
+      { "id": "money", "type": "one", "text": "돌봄 비용을 관리할 때 필요한 것은 무엇인가요?", "options": ["지출 기록", "지원금 확인", "보험금 확인", "부채 관리"] },
+      { "id": "selfcare", "type": "one", "text": "돌봄자의 건강과 휴식을 위해 필요한 것은 무엇인가요?", "options": ["상담", "대체 돌봄", "검진", "가족 분담"] }
+    ], "needs": [{ "category": "저축·자산", "items": ["saving_debt"] }, { "category": "보험·보험금", "items": ["insurance_lookup", "insurance_claim"] }, { "category": "병원·진단서·의료비", "items": ["medical_cost"] }, { "category": "돌봄", "items": ["care_support"] }, { "category": "일자리", "items": ["job_support"] }, { "category": "사기·과소비 예방", "items": ["fraud_spending"] }] },
+    { "id": "working_challenger", "name": "일하며 도전하는 직장인", "trigger": { "all": [{ "field": "work_now", "op": "eq", "value": "했음" }], "any": [{ "field": "aspirations.goal", "op": "in", "value": ["진학·대학원", "자격증", "부업·창업"] }] }, "questions": [
+      { "id": "goal", "type": "many", "text": "일과 함께 도전하고 싶은 목표는 무엇인가요?", "options": ["진학·대학원", "자격증", "이직·승진", "부업·창업"] },
+      { "id": "study_reason", "type": "one", "text": "공부나 훈련을 하려는 가장 큰 이유는 무엇인가요?", "options": ["현재 일에 활용", "이직 준비", "승진 준비", "새로운 일 시작"] },
+      { "id": "time", "type": "one", "text": "일을 마친 뒤 매주 학습에 쓸 수 있는 시간은 어느 정도인가요?", "options": ["주 1시간 미만", "주 1~3시간", "주 4~7시간", "주 8시간 이상"] },
+      { "id": "funding", "type": "many", "text": "학습비를 줄이기 위해 확인할 것은 무엇인가요?", "options": ["국민내일배움카드", "평생교육이용권", "K-MOOC 무료 강좌", "회사 교육"] },
+      { "id": "eligibility", "type": "one", "text": "교육비 지원 자격을 지금 어느 정도 알고 있나요?", "options": ["잘 알고 있음", "대략 알고 있음", "잘 모르겠음", "확인한 적 없음"] },
+      { "id": "blocker", "type": "many", "text": "도전을 막는 요인은 무엇인가요?", "options": ["시간", "돈", "정보", "용기", "사람"] },
+      { "id": "challenge", "type": "one", "text": "도전 계획을 어떤 속도로 진행하고 싶나요?", "options": ["안정형", "조금씩", "도전형"] },
+      { "id": "side_rule", "type": "one", "text": "부업·창업을 병행한다면 먼저 확인할 것은 무엇인가요?", "options": ["직장 규정", "가능 시간", "소득·신고", "아직 계획 없음"] },
+      { "id": "help", "type": "many", "text": "계획을 계속하기 위해 필요한 도움은 무엇인가요?", "options": ["알림", "체크리스트", "사람 연결", "공부 계획"] }
+    ], "needs": [{ "category": "일자리", "items": ["naeil_baeum", "job_support"] }, { "category": "저축·자산", "items": ["lifelong_voucher"] }, { "category": "디지털", "items": ["kmooc_learning"] }, { "category": "부업·소득", "items": ["side_income"] }] }
+  ]
+}
