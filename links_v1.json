@@ -1,0 +1,7 @@
+[
+  {"name":"정부24","url":"https://www.gov.kr/","expected_title":"정부24","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"고용24","url":"https://www.work24.go.kr/","expected_title":"고용24","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"국민연금공단","url":"https://www.nps.or.kr/","expected_title":"국민연금공단","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"국민건강보험공단","url":"https://www.nhis.or.kr/","expected_title":"국민건강보험","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"서민금융콜센터 1397","url":"https://www.kinfa.or.kr/counselingSupport/microfinanceCallCenter1397.do","expected_title":"서민금융콜센터1397","checked_date":"2026-12-31","checker":"worker-2"}
+]

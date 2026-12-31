@@ -1,0 +1,19 @@
+[
+  {"id":"L1","text":"중위소득 % 안내","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L2","text":"목표 금액 구간","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L3","text":"출생신고 기한","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L4","text":"사망신고 기한","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L5","text":"상속 승인·포기 기한","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L6","text":"전입신고 기한","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L7","text":"사전연명의료의향서","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L8","text":"세금 신고·납부 기한","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L9","text":"사업자 등록 순서","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L10","text":"예금 보호 한도","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L11","text":"공공 채무조정 안내","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L12","text":"땅·집 사기 전 서류 순서","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L13","text":"해외 구매대행 주의","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L14","text":"109 자살예방 상담전화","verified":false,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L15","text":"1375 빚 상담","verified":true,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L16","text":"1397 서민금융 문의","verified":true,"checked_date":"2026-12-31","checker":"worker-2"},
+  {"id":"L17","text":"1388 청소년상담","verified":false,"checked_date":"2026-12-31","checker":"worker-2"}
+]
