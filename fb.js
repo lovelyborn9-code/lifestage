@@ -2,7 +2,7 @@
 /* T77 staged (dept-3, from 본부 d1 fixed copy 2026-12-31, R1 R2 R5): two-step send with preview + destination + withdrawal sentence,
    [이대로 보내기 / 고치기 / 안 보내기], payload kind/text(<=500)/date/app (+page, kept by the receiver), copy fallback when the PC is off, one try, no retry. */
 (function(){
- const css=`#fbBtn{position:fixed;right:14px;bottom:14px;z-index:99;font:700 18px/1 system-ui,sans-serif;padding:14px 18px;border:0;border-radius:30px;background:#2f6f5e;color:#fff;box-shadow:0 3px 10px #0003;cursor:pointer}
+ const css=`#fbBtn{position:fixed;right:14px;bottom:14px;z-index:99;font:700 18px/1 system-ui,sans-serif;padding:14px 18px;min-height:48px;border:0;border-radius:30px;background:#2f6f5e;color:#fff;box-shadow:0 3px 10px #0003;cursor:pointer}
 #fbBox{position:fixed;right:10px;left:10px;bottom:76px;z-index:99;max-width:460px;margin-left:auto;background:#fff;border:2px solid #2f6f5e;border-radius:16px;padding:14px;display:none;font:18px/1.5 system-ui,sans-serif;color:#222;max-height:calc(100vh - 100px);overflow:auto}
 #fbBox textarea{width:100%;min-height:110px;font:18px/1.5 system-ui,sans-serif;box-sizing:border-box}
 #fbBox button{font:700 18px/1.2 system-ui,sans-serif;padding:12px 16px;margin-top:8px;border-radius:12px;border:0;background:#d9572b;color:#fff;cursor:pointer;min-height:48px}
@@ -13,7 +13,7 @@
  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
  const b=document.createElement("button");b.id="fbBtn";b.type="button";b.textContent="💬 의견 보내기";
  const box=document.createElement("div");box.id="fbBox";
- box.innerHTML='<b>어렵거나 바꿨으면 하는 점을 적어 주세요</b><textarea id="fbTxt" aria-label="의견" maxlength="'+MAX+'"></textarea><button type="button" id="fbSend">보내기</button> <span id="fbMsg" aria-live="polite"></span><div id="fbConfirm"></div><div style="font-size:15px;color:#555;margin-top:6px">이름·연락처·병명은 적지 마세요. 누르실 때만 이 누리집을 만든 가족의 컴퓨터로 갑니다. '+MAX+'자까지 적을 수 있어요.</div>';
+ box.innerHTML='<b>어렵거나 바꿨으면 하는 점을 적어 주세요</b><textarea id="fbTxt" aria-label="의견" maxlength="'+MAX+'"></textarea><button type="button" id="fbSend">보내기</button> <span id="fbMsg" aria-live="polite"></span><div id="fbConfirm"></div><div style="font-size:16px;color:#555;margin-top:6px">이름·연락처·병명은 적지 마세요. 누르실 때만 이 누리집을 만든 가족의 컴퓨터로 갑니다. '+MAX+'자까지 적을 수 있어요.</div>';
  document.body.appendChild(b);document.body.appendChild(box);
  const $=s=>box.querySelector(s);
  b.onclick=()=>{box.style.display=box.style.display==="block"?"none":"block"};

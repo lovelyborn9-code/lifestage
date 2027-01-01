@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생애주기 생활 질문지</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -16,8 +19,8 @@ p{margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 .card.skipped{background:var(--skip)}
 .q{font-weight:700;font-size:1.2rem}
-.hint{color:var(--mut);font-size:.95rem}
-.warn{color:var(--warn);font-size:.95rem;font-weight:700}
+.hint{color:var(--mut);font-size:1rem}
+.warn{color:var(--warn);font-size:1rem;font-weight:700}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .opt{min-width:0;overflow-wrap:anywhere;font:inherit;font-size:1.1rem;min-height:58px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);cursor:pointer;padding:8px}
 .opt[aria-pressed="true"]{background:var(--on);border-color:var(--acc);color:var(--onfg);font-weight:700}
@@ -37,7 +40,7 @@ select.yr{min-width:0;max-width:100%;font:inherit;font-size:1.8rem;font-weight:7
 .big.alt{background:var(--acc2)}
 .big[disabled]{opacity:.45;cursor:not-allowed}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.small{font:inherit;font-size:.95rem;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer;padding:6px 12px}
+.small{font:inherit;font-size:1rem;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer;padding:6px 12px}
 .skipb{justify-self:start}
 .skipb[aria-pressed="true"]{background:var(--skip);border-color:var(--mut);font-weight:700}
 .grid3{display:grid;gap:10px}
@@ -48,13 +51,14 @@ select.yr{min-width:0;max-width:100%;font:inherit;font-size:1.8rem;font-weight:7
 .prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0}
 .menu{display:grid;gap:10px}
 .mi{font:inherit;text-align:left;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--fg);cursor:pointer;min-height:68px}
-.mi .em{font-size:1.9rem}.mi b{font-size:1.1rem}.mi .c{font-size:.95rem;color:var(--mut)}
+.mi .em{font-size:1.9rem}.mi b{font-size:1.1rem}.mi .c{font-size:1rem;color:var(--mut)}
 .mi.done{border-color:var(--acc)}
 .mi[disabled]{opacity:.5;cursor:not-allowed}
 .mi .prog{grid-column:2/4;height:6px}
 .intro{background:var(--on);color:var(--onfg);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-textarea{width:100%;min-height:240px;font:inherit;font-size:.95rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+summary{padding:10px 0;cursor:pointer}
+textarea{width:100%;min-height:240px;font:inherit;font-size:1rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
 .steps{margin:0;padding-left:1.3em}.steps li{margin:4px 0}
 .flow{width:100%;max-width:100%;height:auto;color:var(--fg)}
 svg{max-width:100%}
@@ -63,7 +67,7 @@ label{display:block;overflow-wrap:anywhere}
 .ck{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);cursor:pointer}
 .ck input{width:32px;height:32px;margin:2px 0 0;accent-color:var(--acc)}
 .ck.on{border-color:var(--acc);background:var(--on);color:var(--onfg)}
-.tag{display:inline-block;font-size:.85rem;font-weight:700;border-radius:8px;padding:1px 8px;margin-right:6px;background:var(--acc);color:#fff}
+.tag{display:inline-block;font-size:1rem;font-weight:700;border-radius:8px;padding:1px 8px;margin-right:6px;background:var(--acc);color:#fff}
 .tag.o{background:var(--acc2)}.tag.s{background:var(--warn)}
 dl.nt{display:grid;gap:10px;margin:0}dl.nt dt{font-weight:700}dl.nt dd{margin:0}
 .ben{display:grid;gap:4px;border:2px solid var(--line);border-radius:12px;padding:12px}
@@ -73,7 +77,7 @@ dl.nt{display:grid;gap:10px;margin:0}dl.nt dt{font-weight:700}dl.nt dd{margin:0}
 .stages .opt.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:76px;padding:10px 14px}
 .stages .opt.st .em{font-size:2rem}
 .whos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.whos .big .sub{font-size:.85rem;font-weight:400}
+.whos .big .sub{font-size:1rem;font-weight:400}
 </style>
 
 <a href="me.html" style="display:block;margin:12px auto;max-width:640px;padding:20px;font-size:24px;font-weight:700;text-align:center;background:#2e6b4f;color:#fff;border-radius:14px;text-decoration:none">👉 나 혼자 해보기 (결과 바로 보기)</a>
