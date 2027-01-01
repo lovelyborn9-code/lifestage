@@ -3,5 +3,9 @@
   {"name":"고용24","url":"https://www.work24.go.kr/","expected_title":"고용24","checked_date":"2026-12-31","checker":"worker-2"},
   {"name":"국민연금공단","url":"https://www.nps.or.kr/","expected_title":"국민연금공단","checked_date":"2026-12-31","checker":"worker-2"},
   {"name":"국민건강보험공단","url":"https://www.nhis.or.kr/","expected_title":"국민건강보험","checked_date":"2026-12-31","checker":"worker-2"},
-  {"name":"서민금융콜센터 1397","url":"https://www.kinfa.or.kr/counselingSupport/microfinanceCallCenter1397.do","expected_title":"서민금융콜센터1397","checked_date":"2026-12-31","checker":"worker-2"}
+  {"name":"서민금융콜센터 1397","url":"https://www.kinfa.or.kr/counselingSupport/microfinanceCallCenter1397.do","expected_title":"서민금융콜센터1397","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"국가건강정보포털","url":"https://health.kdca.go.kr/healthinfo/","expected_title":"국가건강정보포털","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"응급의료포털 E-Gen","url":"https://www.e-gen.or.kr/","expected_title":"NEMC","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"국토교통부 실거래가 공개시스템","url":"https://rt.molit.go.kr/","expected_title":"국토교통부 실거래가공개시스템","checked_date":"2026-12-31","checker":"worker-2"},
+  {"name":"보건복지상담센터 129","url":"https://www.129.go.kr/","expected_title":"보건복지상담센터 힘이되는 129","checked_date":"2026-12-31","checker":"worker-2"}
 ]
