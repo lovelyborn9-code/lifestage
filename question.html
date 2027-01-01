@@ -60,8 +60,20 @@ select.yr{min-width:0;max-width:100%;font:inherit;font-size:1.8rem;font-weight:7
 summary{padding:10px 0;cursor:pointer}
 textarea{width:100%;min-height:240px;font:inherit;font-size:1rem;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
 .steps{margin:0;padding-left:1.3em}.steps li{margin:4px 0}
-.flow{width:100%;max-width:100%;height:auto;color:var(--fg)}
-svg{max-width:100%}
+.flowh{display:grid;gap:10px;color:var(--fg)}
+.fh{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center}
+.fb{display:grid;place-items:center;text-align:center;width:100%;min-height:72px;padding:8px;border:2px solid currentColor;border-radius:14px;font-size:1.0625rem}
+.fa::before{content:"\2193";font-size:1.5rem;line-height:1;font-weight:700}
+.fn{text-align:center;font-size:1rem}
+@media (min-width:600px){.fh{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center}.fa::before{content:"\2192"}}
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px;color:var(--fg)}
+.sg{position:relative;display:grid;justify-items:center;gap:4px;text-align:center}
+.sg::before{content:"";position:absolute;top:24px;left:0;right:0;border-top:1px dashed currentColor}
+.sg:nth-child(4n+1)::before{left:50%}.sg:nth-child(4n)::before{right:50%}
+.sn{position:relative;display:grid;place-items:center;width:40px;height:40px;margin:4px 0;border:2px solid currentColor;border-radius:50%;background:var(--bg);font-size:1.125rem;line-height:1}
+.sl{font-size:1rem}
+.sg.on{font-weight:700}.sg.on .sn{width:48px;height:48px;margin:0;background:var(--fg);color:var(--bg);font-size:1.25rem}
+@media (min-width:600px){.stg{grid-template-columns:repeat(8,minmax(0,1fr))}.sg:nth-child(n)::before{left:0;right:0}.sg:first-child::before{left:50%}.sg:last-child::before{right:50%}}
 label{display:block;overflow-wrap:anywhere}
 .purpose{border-left:6px solid var(--acc);padding:6px 0 6px 14px;font-size:1.1rem}
 .ck{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);cursor:pointer}
@@ -148,18 +160,11 @@ const gateOK=()=>consented()&&!!(A["D1.1"]&&A["D1.2"])&&teenOK();
 const TO="도우미를 맞춰 줄 사람 한 명(가족 또는 본인)";
 const RET="이 휴대폰: '답 지우기'를 누를 때까지(누르면 바로 지워짐). 받는 사람의 컴퓨터: 도우미 설정을 마친 날부터 1년 동안만(다시 맞출 때 쓰려고), 그 뒤나 원하시면 바로 지움. 카카오톡 대화방: 보낸 뒤 대화방에서 직접 지워 주세요.";
 const PURPOSE="어느 나이, 어느 처지에 계시든 누구나 더 풍요롭게, 누구 하나 빠지지 않고, 공평하게, 행복하게 사시도록 — 그리고 받을 수 있는 혜택을 하나도 놓치지 않으시도록. 그래서 우리 사회 모두가 행복해지도록.";
-function flowSvg(){return `<svg class="flow" viewBox="0 0 600 150" role="img" aria-label="답이 가는 길: 이 휴대폰에서 답하기, 답한 분이 직접 카카오톡으로 보내기, 도우미를 맞춰 줄 사람의 컴퓨터에서 도우미 맞춤. 서버 저장 없음">
- <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
- <g font-size="17" text-anchor="middle" fill="currentColor">
- <rect x="8" y="16" width="170" height="80" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="93" y="50">① 이 휴대폰에서</text><text x="93" y="76">답하기</text>
- <rect x="215" y="16" width="170" height="80" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="300" y="50">② 답한 분이 직접</text><text x="300" y="76">카톡으로 보내기</text>
- <rect x="422" y="16" width="170" height="80" rx="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="507" y="50">③ 맞춰 줄 사람</text><text x="507" y="76">컴퓨터에서 맞춤</text>
- <path d="M180 56h30M387 56h30" stroke="currentColor" stroke-width="3" marker-end="url(#a)"/>
- <text x="300" y="132" font-size="16">누르지 않으면 아무 데도 가지 않습니다</text></g></svg>`}
+function flowSvg(){return `<div class="flowh" role="img" aria-label="답이 가는 길: 이 휴대폰에서 답하기, 답한 분이 직접 카카오톡으로 보내기, 도우미를 맞춰 줄 사람의 컴퓨터에서 도우미 맞춤. 서버 저장 없음">
+ <div class="fh"><span class="fb">① 이 휴대폰에서<br>답하기</span><span class="fa"></span><span class="fb">② 답한 분이 직접<br>카톡으로 보내기</span><span class="fa"></span><span class="fb">③ 맞춰 줄 사람<br>컴퓨터에서 맞춤</span></div>
+ <p class="fn">누르지 않으면 아무 데도 가지 않습니다</p></div>`}
 /* 8단계 그림: 고른 단계를 굵게 */
-function stageSvg(on){const w=600,g=w/8;return `<svg class="flow" viewBox="0 0 ${w} 96" role="img" aria-label="생애주기 8단계 중 ${on?esc(stLabel(ST.find(s=>s.id===on))):"단계 고르기"}">
- <g text-anchor="middle" fill="currentColor">${ST.map((s,i)=>`<g${s.id===on?' font-weight="700"':""}><circle cx="${g*i+g/2}" cy="30" r="${s.id===on?24:18}" fill="${s.id===on?"currentColor":"none"}" stroke="currentColor" stroke-width="2"/><text x="${g*i+g/2}" y="37" font-size="${s.id===on?20:17}" fill="${s.id===on?"var(--bg)":"currentColor"}">${s.no}</text><text x="${g*i+g/2}" y="80" font-size="13">${esc(s.short)}</text></g>`).join("")}
- <path d="M${g/2+26} 30H${w-g/2-26}" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/></g></svg>`}
+function stageSvg(on){return `<div class="stg" role="img" aria-label="생애주기 8단계 중 ${on?esc(stLabel(ST.find(s=>s.id===on))):"단계 고르기"}">${ST.map(s=>`<span class="sg${s.id===on?" on":""}"><span class="sn">${s.no}</span><span class="sl">${esc(s.short)}</span></span>`).join("")}</div>`}
 
 function start(){
  sid=null;who=null;A={};
