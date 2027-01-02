@@ -1,0 +1,924 @@
+{
+ "version": "journeys_v1_batch2",
+ "made": "2026-12-31",
+ "by": "d3-worker",
+ "trigger_format": "menu:N = lsv1_menu 칩 번호(0부터) · goal:문자열 = lsv1_goals.goals · blocker:문자열 = lsv1_goals.blockers · principle:문자열 = lsv1_principle.choice · word:층=말 = lsv1_words[층](0 생리·1 안전·2 소속·3 존중·4 자아실현) · age>=N = lsv1_basic.age · household:문자열 = lsv1_basic.household · situ:문자열 = lsv1_situ(제안, 화면 미구현) · & = 그리고 · 배열 = 하나라도 맞으면 · manual = 직접 열 때만",
+ "lock_rule": "step.lock은 잠금 id 배열. 배열의 모든 id가 locks.json에서 verified=true일 때만 그 단계(글·링크 전부)를 그린다. 하나라도 false이거나 없으면 단계 전체를 숨긴다.",
+ "cards": [
+  {
+   "id": "J2",
+   "title": "쇼핑 — 필요한 것 정리",
+   "trigger": [
+    "blocker:돈",
+    "principle:빚 없이 살기"
+   ],
+   "trigger_note": "앱에서 언제든 직접 열 수 있음. 위 둘 중 하나면 결과 화면 여정 후보로 보임",
+   "steps": [
+    {
+     "text": "\"남 따라 사는 건가?\" 스스로 묻기 (고르기: 필요해서 / 갖고 싶어서 / 모르겠어요)",
+     "note": "R3"
+    },
+    {
+     "text": "필요한 것·갖고 싶은 것 고르기 + 메모(브랜드·치수·원하는 값) — 이 휴대폰에만",
+     "note": "1-b 예외 ③ · lsv1_memo_j2"
+    },
+    {
+     "text": "생필품 값 보기",
+     "link": "참가격",
+     "url": "https://www.price.go.kr/"
+    },
+    {
+     "text": "\"직접 할까, 맡길까\" 3질문 (시간이 있나 · 배울 수 있나 · 위험한가 — 전기·가스·구조는 전문가)",
+     "note": "R4"
+    },
+    {
+     "text": "큰 물건은 \"견적 받기 전 물어볼 것\" 체크리스트(항목별 단가 · \"무료\"의 숨은 비용)",
+     "note": "R3"
+    },
+    {
+     "text": "행사·철 지난 때 날짜 고르기"
+    }
+   ],
+   "outside_app": "그 누리집·가게에서 살지 말지 정하고 사는 일 (앱과 무관)",
+   "never": "장바구니·주문·결제 단추 · 브랜드 몰 링크·제휴 링크 · 가격 긁어 오기 · 추천 순위",
+   "example": "\"적어 둔 겨울 신발, 행사 날짜를 골라 둘까요? (메모는 이 휴대폰에만)\"",
+   "seino_rules": [
+    "R3",
+    "R4"
+   ],
+   "unverified": [
+    "브랜드 몰 링크: 공식·제휴 여부 확인 못 함 → 링크 없음"
+   ]
+  },
+  {
+   "id": "J3",
+   "title": "청약 — 공고 놓치지 않기",
+   "trigger": [
+    "goal:내 집"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "관심 시·도·집 유형 고르기 (사는 곳은 lsv1_basic.region 그대로 쓸 수 있음)"
+    },
+    {
+     "text": "청약 공고 보기",
+     "link": "청약홈",
+     "url": "https://www.applyhome.co.kr/"
+    },
+    {
+     "text": "\"공고문의 자격 칸을 꼭 읽어 보세요\" 한 줄 (자격 판정 없음)"
+    },
+    {
+     "text": "관심 공고 날짜 고르기"
+    }
+   ],
+   "outside_app": "청약홈 로그인·청약 신청·계약",
+   "never": "자격 판정 · 당첨 가능성 · 대리 청약",
+   "example": "\"관심 지역 공고는 청약홈에서 볼 수 있어요. 자격 칸을 꼭 읽어 보세요.\"",
+   "seino_rules": [],
+   "unverified": []
+  },
+  {
+   "id": "J5",
+   "title": "집·물건 — 가진 것과 고장",
+   "trigger": [
+    "menu:3",
+    "menu:4"
+   ],
+   "trigger_note": "혼자 사는 메뉴 칩이면 후보로 보임. 그 밖엔 직접 열기",
+   "steps": [
+    {
+     "text": "우리 집 물건 고르기 (가전·가구 목록에서)"
+    },
+    {
+     "text": "리콜 소식 찾아보기",
+     "link": "제품안전정보센터",
+     "url": "https://www.safetykorea.kr/"
+    },
+    {
+     "text": "수리·공사 전 \"견적 받기 전 물어볼 것\" (항목별 견적·숨은 비용)",
+     "note": "R3"
+    },
+    {
+     "text": "직접 고치기는 전기·가스·구조 빼고만 — \"직접 할까, 맡길까\" 3질문",
+     "note": "R4"
+    },
+    {
+     "text": "필요한 물건은 J2 목록으로"
+    }
+   ],
+   "outside_app": "구매 · 제조사에 리콜 신청 · 수리 맡기기",
+   "never": "구조·공사 판단 · 리콜 단정 · 수리 업체 추천",
+   "example": "\"가진 물건에 리콜 소식이 있는지 제품안전정보센터에서 볼 수 있어요.\"",
+   "seino_rules": [
+    "R3",
+    "R4"
+   ],
+   "unverified": [
+    "집 배치 모듈(T67)은 아직 화면 없음 — 연결 보류"
+   ]
+  },
+  {
+   "id": "J6",
+   "title": "통신 — 약정·요금 확인",
+   "trigger": [
+    "blocker:돈",
+    "principle:빚 없이 살기"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "약정 끝나는 달 고르기 (달력)"
+    },
+    {
+     "text": "그 달 1달 전부터 앱 맨 위에 한 줄"
+    },
+    {
+     "text": "요금제·지원금 비교",
+     "link": "스마트초이스",
+     "url": "https://www.smartchoice.or.kr/"
+    },
+    {
+     "text": "\"무료·공짜\" 말에는 숨은 조건을 묻기",
+     "note": "R3"
+    }
+   ],
+   "outside_app": "통신사 변경·약정 신청",
+   "never": "요금제 추천 순위 · 개통 대행 · 신분증 사진 받기",
+   "example": "\"약정이 다음 달 끝나요. 스마트초이스에서 요금제를 비교해 볼까요?\"",
+   "seino_rules": [
+    "R3"
+   ],
+   "unverified": [
+    "\"선택약정 25%\" 같은 할인율: 지금 원문 확인 안 함 → 쓰지 않음"
+   ]
+  },
+  {
+   "id": "J7",
+   "title": "여행",
+   "trigger": [
+    "goal:결혼·가족",
+    "word:2=힘들어요"
+   ],
+   "trigger_note": "소속 층 말이나 가족 목표면 후보",
+   "steps": [
+    {
+     "text": "가고 싶은 곳 고르기"
+    },
+    {
+     "text": "국내 여행지 정보",
+     "link": "대한민국 구석구석",
+     "url": "https://korean.visitkorea.or.kr/"
+    },
+    {
+     "text": "날씨 보기",
+     "link": "기상청 날씨누리",
+     "url": "https://www.weather.go.kr/"
+    },
+    {
+     "text": "해외면 여행경보 먼저",
+     "link": "해외안전여행",
+     "url": "https://www.0404.go.kr/"
+    },
+    {
+     "text": "준비물 체크리스트"
+    }
+   ],
+   "outside_app": "예약·결제 · 출국 준비",
+   "never": "예약 대행 · 광고 · 숙소 추천 순위",
+   "example": "\"해외라면 여행경보부터 볼까요? 그다음 준비물 목록이에요.\"",
+   "seino_rules": [],
+   "unverified": []
+  },
+  {
+   "id": "J8",
+   "title": "차 — 사기와 관리",
+   "trigger": [
+    "manual",
+    "situ:차를 사거나 바꿀 생각"
+   ],
+   "trigger_note": "직접 열 때 + S7 상황 \"차를 사거나 바꿀 생각\"을 고를 때 (대장 승인 T76) (proposed — S5/S6/S7 화면 미구현, 키 이름 제안)",
+   "steps": [
+    {
+     "text": "중고차는 이력·침수·성능점검 먼저",
+     "link": "자동차365",
+     "url": "https://www.car365.go.kr/"
+    },
+    {
+     "text": "가진 차: 정기검사 달 고르기 · 소모품 고르기"
+    },
+    {
+     "text": "리콜 확인",
+     "link": "자동차리콜센터",
+     "url": "https://www.car.go.kr/"
+    },
+    {
+     "text": "정비 견적은 항목별로 받기",
+     "note": "R3"
+    },
+    {
+     "text": "주유소 값 보기",
+     "link": "오피넷",
+     "url": "https://www.opinet.co.kr/"
+    }
+   ],
+   "outside_app": "차 계약·결제·검사 예약 (그 누리집에서)",
+   "never": "계약·결제·예약 단추 · 차량번호·이름 받기 · 시세 판단",
+   "example": "\"중고차는 자동차365에서 침수·이력을 먼저 볼 수 있어요.\"",
+   "seino_rules": [
+    "R3"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "J9",
+   "title": "집 사기 (매매·대출·세금)",
+   "trigger": [
+    "goal:내 집&age>=30"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "단계 그림: 알아보기 → 대출 상담 → 계약 → 등기"
+    },
+    {
+     "text": "땅·집 서류 확인 순서",
+     "lock": [
+      "L12"
+     ],
+     "note": "L12 verified=false → 이 줄은 화면에 안 나감"
+    },
+    {
+     "text": "실거래 값 보기",
+     "link": "국토교통부 실거래가공개시스템",
+     "url": "https://rt.molit.go.kr/"
+    },
+    {
+     "text": "대출 조건 직접 비교 (가나다순, 앱이 1등을 정하지 않음) — \"빚내서 투자하지 않기 · 무리한 대출 하지 않기\" 한 줄",
+     "link": "금융상품한눈에",
+     "note": "R11 — 자문 아님",
+     "url": "https://finlife.fss.or.kr/"
+    },
+    {
+     "text": "국세는 공식 창구에서 확인",
+     "link": "국세청 홈택스",
+     "url": "https://www.hometax.go.kr/"
+    },
+    {
+     "text": "취득세 등 지방세는 공식 창구에서 확인",
+     "link": "위택스",
+     "url": "https://www.wetax.go.kr/"
+    }
+   ],
+   "outside_app": "계약·대출 신청·등기 · 세금 신고",
+   "never": "매수 권유 · 법·세금 판단 · 추천순 · 대출 한도 계산",
+   "example": "\"실거래 값은 국토부 공개시스템에서, 대출 조건은 금융상품한눈에서 직접 비교해 보세요.\"",
+   "seino_rules": [
+    "R2",
+    "R11",
+    "R25"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "J10",
+   "title": "자산 공부",
+   "trigger": [
+    "goal:저축·투자 공부"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "돈 세 칸 그림(쓸 날이 정해진 돈 / 비상금 / 쓸 데가 없는 돈) — \"비상금이 있나요? 있어요·아직·답 안 할래요\" 고르기",
+     "note": "R10"
+    },
+    {
+     "text": "\"빚이 있으면 빚부터 · 빚내서 투자하지 않기\"",
+     "note": "R11"
+    },
+    {
+     "text": "예금자보호법상 보험금 지급한도 1억 원 (모든 상품이 보호 대상은 아님)",
+     "lock": [
+      "L10"
+     ]
+    },
+    {
+     "text": "예적금·연금저축 조건 직접 비교",
+     "link": "금융상품한눈에",
+     "url": "https://finlife.fss.or.kr/"
+    },
+    {
+     "text": "회사 공시 원문 보기",
+     "link": "전자공시시스템(DART)",
+     "url": "https://dart.fss.or.kr/"
+    },
+    {
+     "text": "\"원금 손실 가능 · 과거 수익은 앞날을 말하지 않음\" 늘 표시"
+    }
+   ],
+   "outside_app": "계좌 개설·가입·매매",
+   "never": "매수·매도·보유 의견 · 추천순 · 예상 수익 · 적합성 판단 · 맞춤 순서 · AI 종목 말하기",
+   "example": "\"오늘은 '예금과 적금의 차이' 카드 한 장만 볼까요?\"",
+   "seino_rules": [
+    "R10",
+    "R11"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "J11",
+   "title": "부모 돌봄",
+   "trigger": [
+    "menu:8",
+    "menu:14",
+    "age>=50&household:3대가 함께"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "돌봄 순서 그림 (어디부터 알아보나)"
+    },
+    {
+     "text": "장기요양 안내",
+     "link": "국민건강보험공단 장기요양보험",
+     "url": "https://www.longtermcare.or.kr/"
+    },
+    {
+     "text": "치매 관련 안내·가까운 센터 찾기",
+     "link": "중앙치매센터",
+     "url": "https://www.nid.or.kr/"
+    },
+    {
+     "text": "돌봄 서비스 찾아보기",
+     "link": "복지로",
+     "url": "https://www.bokjiro.go.kr/ssis-tbu/"
+    },
+    {
+     "text": "형제 역할 나누기 표 (고르기)",
+     "note": "R5"
+    },
+    {
+     "text": "\"가족이 알아야 할 것\" 목록 (항목 이름·날짜 고르기, 연락처·병명 칸 없음)",
+     "note": "R6"
+    }
+   ],
+   "outside_app": "장기요양 신청 · 상담 예약 · 센터 방문",
+   "never": "등급 예측 · 자격 판정 · 시설 순위",
+   "example": "\"부모님 돌봄, 어디서부터 알아볼지 순서 그림부터 볼까요?\"",
+   "seino_rules": [
+    "R5",
+    "R6"
+   ],
+   "unverified": [
+    "노인맞춤돌봄 등 개별 서비스 상세 주소: 열어 보지 않음 → 복지로 첫 화면만"
+   ]
+  },
+  {
+   "id": "J13",
+   "title": "내 뜻 남기기",
+   "trigger": [
+    "manual"
+   ],
+   "trigger_note": "\"더 알아보기\" 목록에서 본인이 열 때만. 자동으로 열리지 않음",
+   "steps": [
+    {
+     "text": "사전연명의료의향서가 무엇인지 설명 카드 (직접 작성 · 작성 전 충분한 설명 · 언제든 변경·철회)",
+     "lock": [
+      "L7"
+     ]
+    },
+    {
+     "text": "등록기관 찾기",
+     "link": "국립연명의료관리기관",
+     "url": "https://www.lst.go.kr/"
+    },
+    {
+     "text": "가족과 이야기할 질문 고르기"
+    }
+   ],
+   "outside_app": "등록기관 방문·작성",
+   "never": "작성 권유 · 대신 작성 · 의료 판단",
+   "example": "\"궁금하실 때 언제든 설명을 볼 수 있어요. 쓸지 말지는 본인이 정해요.\"",
+   "seino_rules": [],
+   "unverified": []
+  },
+  {
+   "id": "J14",
+   "title": "실직·일 바꾸기",
+   "trigger": [
+    "menu:2",
+    "menu:9",
+    "goal:이직·승진",
+    "word:0=힘들어요"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "\"생활 수준 먼저 낮추기\" 지출 고르기 목록 → 빚부터",
+     "note": "R12"
+    },
+    {
+     "text": "일자리·국민취업지원제도 찾아보기",
+     "link": "고용24",
+     "url": "https://www.work24.go.kr/"
+    },
+    {
+     "text": "할 수 있는 일 자기점검 (직무 보기에서 고르기 · 잘해요/조금/아직/답 안 할래요 · 점수·합계 없음)",
+     "note": "R20"
+    },
+    {
+     "text": "빚 상담 1375 · 서민금융 문의 1397",
+     "lock": [
+      "L15",
+      "L16"
+     ]
+    },
+    {
+     "text": "신용회복위원회의 개인채무자 채무조정 지원",
+     "link": "신용회복위원회",
+     "lock": [
+      "L11"
+     ],
+     "url": "https://www.ccrs.or.kr/"
+    },
+    {
+     "text": "마음이 위급하면 109 (늘 보임)",
+     "lock": [
+      "L14"
+     ]
+    }
+   ],
+   "outside_app": "고용24 신청 · 상담 전화",
+   "never": "수급 자격 판정 · 대출 권유 · 감면 폭 말하기",
+   "example": "\"첫 주에 할 일 세 가지를 순서대로 볼까요?\"",
+   "seino_rules": [
+    "R12",
+    "R20"
+   ],
+   "unverified": [
+    "실업급여 절차 세부: 열어 보지 않음 → 고용24 첫 화면만"
+   ]
+  },
+  {
+   "id": "J16",
+   "title": "임신·출산",
+   "trigger": [
+    "menu:0",
+    "menu:6",
+    "situ:아이가 태어남"
+   ],
+   "trigger_note": "situ 키는 (proposed — S5/S6/S7 화면 미구현, 키 이름 제안)",
+   "steps": [
+    {
+     "text": "임신·출산 지원 신청 (맘편한 임신·행복출산은 정부24 안)",
+     "link": "정부24",
+     "url": "https://www.gov.kr/"
+    },
+    {
+     "text": "출생신고 — 출생 후 1개월 이내",
+     "lock": [
+      "L3"
+     ]
+    },
+    {
+     "text": "예방접종 날짜 고르기 · 일정 보기",
+     "link": "예방접종도우미",
+     "url": "https://nip.kdca.go.kr/"
+    },
+    {
+     "text": "\"꼭 할 것 / 줄여도 되는 것\" 생각해 볼 질문",
+     "note": "세이노 p329 — 규칙 아님"
+    }
+   ],
+   "outside_app": "정부24 신청 · 출생신고 · 접종 예약",
+   "never": "의학 판단 · 지원금 액수 단정 · 결혼·출산 비용 훈계",
+   "example": "\"출생신고는 출생 후 1개월 안이에요. 정부24에서 한 번에 신청할 수 있는지 볼까요?\"",
+   "seino_rules": [],
+   "unverified": [
+    "맘편한 임신·행복출산 개별 주소: 열어 보지 않음 → 정부24 첫 화면"
+   ]
+  },
+  {
+   "id": "J18",
+   "title": "디지털·사기 예방",
+   "trigger": [
+    "age>=65",
+    "menu:10",
+    "menu:11"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "사기 신호 7가지 체크 (\"맡기면 불려 준다·고수익·급전\" · 한탕 · 지인의 \"기회\" · 다단계 · 파는 사람이 먼저 권함 · \"좋은 땅\" · \"친구니까 돈\")",
+     "note": "R8"
+    },
+    {
+     "text": "돈 부탁·동업은 말 말고 글로",
+     "note": "R9"
+    },
+    {
+     "text": "\"모르는 번호가 돈을 보내라고 하면, 먼저 끊고 가족에게 물어보세요.\""
+    },
+    {
+     "text": "보이스피싱·스미싱 통합신고 1394 (글자 안내)",
+     "link": "피싱안심SOS (보이스피싱·스미싱 통합신고)",
+     "lock": [
+      "L20"
+     ],
+     "url": "https://www.counterscam112.go.kr/"
+    },
+    {
+     "text": "사이버 사기 신고",
+     "link": "사이버범죄 신고시스템(ECRM)",
+     "url": "https://ecrm.police.go.kr/"
+    }
+   ],
+   "outside_app": "신고 · 전화 · 기기 조작",
+   "never": "대신 조작 · 비밀번호·인증번호 받기 · 사기 판정",
+   "example": "\"이런 말이 나오면 멈추고 가족에게 먼저 물어보세요.\"",
+   "seino_rules": [
+    "R8",
+    "R9"
+   ],
+   "unverified": [
+    "금감원 보이스피싱지킴이 주소(fss.or.kr/fss/main/sub1voice.do)는 에러 페이지 → 뺌"
+   ]
+  },
+  {
+   "id": "J19",
+   "title": "장애 뒤 첫걸음",
+   "trigger": [
+    "situ:장애가 생김",
+    "menu:12",
+    "menu:13"
+   ],
+   "trigger_note": "situ 키는 (proposed — S5/S6/S7 화면 미구현, 키 이름 제안)",
+   "steps": [
+    {
+     "text": "공식 창구에서 절차 확인",
+     "link": "복지로",
+     "url": "https://www.bokjiro.go.kr/ssis-tbu/"
+    },
+    {
+     "text": "보건복지상담센터 129 (글자 안내)",
+     "link": "보건복지상담센터",
+     "lock": [
+      "L18"
+     ],
+     "url": "https://www.129.go.kr/"
+    },
+    {
+     "text": "돌봄이 필요하면 J11로"
+    }
+   ],
+   "outside_app": "상담·신청",
+   "never": "장애 여부·정도·등록 가능성 판단",
+   "example": "\"어디에 물어보면 되는지 공식 창구를 먼저 알려 드릴게요.\"",
+   "seino_rules": [],
+   "unverified": [
+    "집 배치 모듈(T67) 화면 없음"
+   ]
+  },
+  {
+   "id": "J20",
+   "title": "헤어진 뒤 정리",
+   "trigger": [
+    "situ:헤어짐"
+   ],
+   "trigger_note": "S7에서 본인이 고를 때만 · (proposed — S5/S6/S7 화면 미구현, 키 이름 제안)",
+   "steps": [
+    {
+     "text": "정리할 것 고르기 (명의·보험·연금·주소)"
+    },
+    {
+     "text": "사별이면 기한: 사망 사실을 안 날부터 1개월(진단서·검안서 첨부) · 상속 승인·포기 3월",
+     "lock": [
+      "L4",
+      "L5"
+     ]
+    },
+    {
+     "text": "\"상담 가기 전 챙길 것\" (날짜·누가·무엇·증거 서류 — 글은 종이에)",
+     "note": "R7"
+    },
+    {
+     "text": "대한법률구조공단 법률상담 132 (글자 안내)",
+     "link": "대한법률구조공단",
+     "lock": [
+      "L19"
+     ],
+     "url": "https://www.klac.or.kr/"
+    },
+    {
+     "text": "말이 안 통하는 다툼은 거리 두기 · 폭력·위기면 신고·상담 먼저 · 마음이 위급하면 109",
+     "lock": [
+      "L14"
+     ],
+     "note": "R19"
+    }
+   ],
+   "outside_app": "상담·신청",
+   "never": "이혼 권유 · 법률 판단 · 재산 분할 계산",
+   "example": "\"정리할 것을 하나씩 골라 두면, 순서대로 보여 드릴게요.\"",
+   "seino_rules": [
+    "R7",
+    "R19"
+   ],
+   "unverified": []
+  },
+  {
+   "id": "N1",
+   "title": "배움·책 읽기",
+   "trigger": [
+    "goal:자격증",
+    "goal:배움·AI 활용",
+    "goal:진학·대학원"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "주제 하나 고르기"
+    },
+    {
+     "text": "\"쉬운 실전서 5권 묶음\" 계획",
+     "note": "R17"
+    },
+    {
+     "text": "오늘 3개 보기에 \"5분 읽기\"",
+     "note": "R16"
+    },
+    {
+     "text": "내 1년 한 장 ✓"
+    },
+    {
+     "text": "책 목록 26권 (제목·지은이만, 세금 책 1권 뺌)",
+     "note": "구체화 5-3"
+    }
+   ],
+   "outside_app": "없음 — 빌리기·사기는 앱과 무관",
+   "never": "구매·대출·서점 링크 · 책 순위 · 읽은 양 그래프",
+   "example": "\"이번 달 한 주제만 골라 쉬운 책 몇 권을 모아 읽어 볼까요?\"",
+   "seino_rules": [
+    "R16",
+    "R17"
+   ],
+   "unverified": [
+    "책 절판·재출간 여부 [미확인]"
+   ]
+  },
+  {
+   "id": "N2",
+   "title": "창업·부업 시작 순서",
+   "trigger": [
+    "goal:부업·창업"
+   ],
+   "trigger_note": "",
+   "steps": [
+    {
+     "text": "그 일을 현장에서 먼저 해 보고, 관련 법규·인허가를 먼저 알아보기",
+     "note": "R23·R2 — 법령 원문 링크는 조문 확인 뒤"
+    },
+    {
+     "text": "사업자 등록 순서",
+     "lock": [
+      "L9"
+     ],
+     "note": "L9 verified=false → 이 단계 숨김 (다음 단계 홈택스 링크는 잠금 없이 보임)"
+    },
+    {
+     "text": "사업자 등록·세금은 공식 창구에서",
+     "link": "국세청 홈택스",
+     "url": "https://www.hometax.go.kr/"
+    },
+    {
+     "text": "동업·돈 부탁은 글로 · 집은 사업과 떼어 두기",
+     "note": "R9"
+    },
+    {
+     "text": "세금 기한 5줄 (부가세 예정·확정·간이 25일, 종합소득세 5/1~5/31·납부)",
+     "lock": [
+      "L8"
+     ]
+    },
+    {
+     "text": "해외 구매대행이면 시작 전 공식 창구에",
+     "link": "관세청",
+     "lock": [
+      "L13"
+     ],
+     "note": "L13 verified=false → 단계 전체(관세청 링크 포함) 숨김",
+     "url": "https://www.customs.go.kr/"
+    }
+   ],
+   "outside_app": "사업자 등록·신고 (공식 누리집)",
+   "never": "수입 약속 · 업종 추천 · 세금 계산 · 법 판단",
+   "example": "\"시작하기 전에 '먼저 알아볼 것' 순서부터 볼까요?\"",
+   "seino_rules": [
+    "R2",
+    "R9",
+    "R23",
+    "R24",
+    "R26"
+   ],
+   "unverified": []
+  }
+ ],
+ "links_add": [
+  {
+   "name": "관세청",
+   "url": "https://www.customs.go.kr/",
+   "expected_title": "관세청",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "국립연명의료관리기관",
+   "url": "https://www.lst.go.kr/",
+   "expected_title": "국립연명의료관리기관",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.lst.go.kr/main/main.do"
+  },
+  {
+   "name": "국민건강보험공단 장기요양보험",
+   "url": "https://www.longtermcare.or.kr/",
+   "expected_title": "국민건강보험공단 장기요양보험",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.longtermcare.or.kr/npbs/"
+  },
+  {
+   "name": "국세청 홈택스",
+   "url": "https://www.hometax.go.kr/",
+   "expected_title": "국세청 홈택스",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "국토교통부 실거래가공개시스템",
+   "url": "https://rt.molit.go.kr/",
+   "expected_title": "국토교통부 실거래가공개시스템",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "금융상품한눈에",
+   "url": "https://finlife.fss.or.kr/",
+   "expected_title": "금융상품한눈에",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://finlife.fss.or.kr/finlife/main/main.do?menuNo=700000"
+  },
+  {
+   "name": "기상청 날씨누리",
+   "url": "https://www.weather.go.kr/",
+   "expected_title": "기상청 날씨누리",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.weather.go.kr/w/index.do"
+  },
+  {
+   "name": "대한민국 구석구석",
+   "url": "https://korean.visitkorea.or.kr/",
+   "expected_title": "대한민국 구석구석",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://korean.visitkorea.or.kr/main/main.do"
+  },
+  {
+   "name": "대한법률구조공단",
+   "url": "https://www.klac.or.kr/",
+   "expected_title": "대한법률구조공단",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "보건복지상담센터",
+   "url": "https://www.129.go.kr/",
+   "expected_title": "보건복지상담센터",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "복지로",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/",
+   "expected_title": "복지로",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "title_seen": "대한민국 대표 복지포털 '복지로' (headless 브라우저 DOM에서 읽음 — curl로는 제목 없음)"
+  },
+  {
+   "name": "사이버범죄 신고시스템(ECRM)",
+   "url": "https://ecrm.police.go.kr/",
+   "expected_title": "사이버범죄 신고시스템",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://ecrm.police.go.kr/minwon/main"
+  },
+  {
+   "name": "스마트초이스",
+   "url": "https://www.smartchoice.or.kr/",
+   "expected_title": "통신요금정보포털 스마트초이스",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.smartchoice.or.kr/smc/"
+  },
+  {
+   "name": "신용회복위원회",
+   "url": "https://www.ccrs.or.kr/",
+   "expected_title": "신용회복위원회 홈페이지",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.ccrs.or.kr/index.do"
+  },
+  {
+   "name": "예방접종도우미",
+   "url": "https://nip.kdca.go.kr/",
+   "expected_title": "예방접종도우미",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://nip.kdca.go.kr/irhp/index.html"
+  },
+  {
+   "name": "오피넷",
+   "url": "https://www.opinet.co.kr/",
+   "expected_title": "오피넷",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "위택스",
+   "url": "https://www.wetax.go.kr/",
+   "expected_title": "WETAX",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "자동차365",
+   "url": "https://www.car365.go.kr/",
+   "expected_title": "자동차365",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "자동차리콜센터",
+   "url": "https://www.car.go.kr/",
+   "expected_title": "자동차리콜센터",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "전자공시시스템(DART)",
+   "url": "https://dart.fss.or.kr/",
+   "expected_title": "전자공시시스템",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "제품안전정보센터",
+   "url": "https://www.safetykorea.kr/",
+   "expected_title": "제품안전정보센터",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "중앙치매센터",
+   "url": "https://www.nid.or.kr/",
+   "expected_title": "중앙치매센터",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.nid.or.kr/main/main.aspx"
+  },
+  {
+   "name": "참가격",
+   "url": "https://www.price.go.kr/",
+   "expected_title": "한국소비자원 참가격 정보서비스",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "청약홈",
+   "url": "https://www.applyhome.co.kr/",
+   "expected_title": "한국부동산원 주택청약",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker"
+  },
+  {
+   "name": "피싱안심SOS (보이스피싱·스미싱 통합신고)",
+   "url": "https://www.counterscam112.go.kr/",
+   "expected_title": "피싱안심SOS",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "title_seen": "보이스피싱·스미싱 통합신고 1394 | 피싱안심SOS (번호 1394는 잠금 목록에 없어 화면에 쓰지 않음)"
+  },
+  {
+   "name": "해외안전여행",
+   "url": "https://www.0404.go.kr/",
+   "expected_title": "해외안전여행",
+   "checked_date": "2026-12-31",
+   "checker": "d3-worker",
+   "final_url": "https://www.0404.go.kr/main/mainPage"
+  }
+ ]
+}
